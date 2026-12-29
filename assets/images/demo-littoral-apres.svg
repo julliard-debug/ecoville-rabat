@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire après nettoyage — Littoral préservé">
+  <rect width="640" height="400" fill="#ECF4FA"/>
+  <!-- Soleil clair -->
+  <circle cx="516" cy="96" r="34" fill="#FEF5E6"/>
+  <circle cx="516" cy="96" r="20" fill="#E9A23B" fill-opacity="0.4"/>
+  <!-- Océan propre -->
+  <rect y="196" width="640" height="106" fill="#BBD9EE"/>
+  <path d="M0 226C100 214 200 238 300 226C400 214 500 238 640 226" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.85"/>
+  <path d="M0 264C120 252 240 276 360 264C480 252 560 270 640 264" fill="none" stroke="#1B5E8A" stroke-width="2.5" stroke-opacity="0.22"/>
+  <!-- Plage dégagée -->
+  <path d="M0 286Q220 272 420 294T640 286V400H0Z" fill="#F2ECE0"/>
+  <!-- Icône validation écologique -->
+  <circle cx="320" cy="336" r="26" fill="#145C43"/>
+  <path d="M309 336L316 343L332 327" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Phare -->
+  <g transform="translate(148, 108)">
+    <polygon points="18,90 42,90 36,24 24,24" fill="#FFFFFF"/>
+    <rect x="22" y="14" width="16" height="10" fill="#1B5E8A"/>
+    <polygon points="30,4 19,14 41,14" fill="#145C43"/>
+    <rect x="25" y="42" width="10" height="12" fill="#1B5E8A"/>
+    <rect x="23" y="66" width="14" height="24" fill="#1B5E8A" fill-opacity="0.16"/>
+  </g>
+</svg>

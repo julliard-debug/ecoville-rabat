@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire catégorie Pollution de l'eau">
+  <rect width="640" height="400" fill="#EBF3F0"/>
+  <rect y="236" width="640" height="164" fill="#CFE4DC"/>
+  <path d="M0 264C96 248 192 280 288 264C384 248 480 280 576 264C608 259 628 261 640 264" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.8"/>
+  <path d="M0 306C106 290 212 322 320 306C426 290 532 322 640 306" fill="none" stroke="#145C43" stroke-width="3" stroke-opacity="0.24"/>
+  <!-- Goutte d'eau centrale -->
+  <path d="M320 96C320 96 254 176 254 218C254 254.5 283.5 284 320 284C356.5 284 386 254.5 386 218C386 176 320 96 320 96Z" fill="#FFFFFF" stroke="#145C43" stroke-width="4"/>
+  <path d="M320 124C320 124 274 182 274 216C274 241.4 294.6 262 320 262C345.4 262 366 241.4 366 216C366 182 320 124 320 124Z" fill="#A8D5B5" fill-opacity="0.65"/>
+  <!-- Point d'alerte discret -->
+  <circle cx="384" cy="146" r="18" fill="#E9A23B"/>
+  <rect x="381" y="136" width="6" height="12" rx="3" fill="#263A30"/>
+  <circle cx="384" cy="154" r="3" fill="#263A30"/>
+  <rect x="28" y="28" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#D8E2DC"/>
+  <circle cx="46" cy="44" r="5" fill="#145C43"/>
+  <rect x="60" y="40" width="112" height="8" rx="4" fill="#263A30" fill-opacity="0.72"/>
+</svg>

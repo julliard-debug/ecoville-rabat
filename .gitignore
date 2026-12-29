@@ -1,0 +1,11 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Variables d'environnement et secrets éventuels
+.env
+.env.*
+
+# Éditeurs
+.vscode/
+.idea/

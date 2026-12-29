@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" data-base-path="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traitement du signalement — Espace agent Ecoville Rabat</title>
+  <meta name="description" content="Consultez les détails d’un signalement, modifiez son statut et ajoutez une photographie après nettoyage.">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/agent.css">
+</head>
+<body class="agent-body" data-agent-page="details">
+  <div class="agent-layout">
+    <!-- Barre latérale vert forêt -->
+    <aside class="agent-sidebar" aria-label="Navigation agent">
+      <div class="agent-sidebar__brand">
+        <img class="agent-sidebar__logo" src="../../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
+        <div>
+          <span class="agent-sidebar__name">Ecoville Rabat</span>
+          <span class="agent-sidebar__role">Espace agent</span>
+        </div>
+      </div>
+
+      <nav class="agent-nav">
+        <a class="agent-nav__link" href="dashboard.html">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a class="agent-nav__link is-active" href="dashboard.html#section-liste">
+          <i data-lucide="clipboard-list" aria-hidden="true"></i>
+          <span>Signalements</span>
+        </a>
+        <a class="agent-nav__link" href="dashboard.html#section-carte">
+          <i data-lucide="map" aria-hidden="true"></i>
+          <span>Carte</span>
+        </a>
+        <a class="agent-nav__link" href="../statistiques.html">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+          <span>Statistiques</span>
+        </a>
+      </nav>
+
+      <div class="agent-sidebar__footer">
+        <a class="agent-nav__link" href="../../index.html">
+          <i data-lucide="external-link" aria-hidden="true"></i>
+          <span>Portail citoyen</span>
+        </a>
+        <button type="button" class="agent-nav__link" data-action="agent-logout">
+          <i data-lucide="log-out" aria-hidden="true"></i>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="agent-main">
+      <header class="agent-topbar">
+        <div>
+          <a class="text-link" href="dashboard.html" style="margin-bottom: 0.45rem;">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Retour aux signalements</span>
+          </a>
+          <h1 class="agent-topbar__title">Détail et traitement du dossier</h1>
+        </div>
+        <span class="agent-user-pill">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span id="agent-user-name">Agent de collecte</span>
+        </span>
+      </header>
+
+      <!-- État dossier introuvable -->
+      <div id="agent-not-found" class="empty-state" hidden>
+        <span class="empty-state__icon" aria-hidden="true">
+          <i data-lucide="search-x"></i>
+        </span>
+        <h2>Signalement introuvable</h2>
+        <p class="section-subtitle">L’identifiant demandé n’existe pas dans les données enregistrées.</p>
+        <a class="btn btn-primary" href="dashboard.html" style="margin-top: var(--space-4);">Retour au tableau de bord</a>
+      </div>
+
+      <!-- Contenu du dossier -->
+      <div id="agent-detail-content" class="agent-detail-grid">
+        <!-- Colonne gauche : informations, photo avant et carte -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+          <article class="agent-detail-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div>
+                <span id="detail-id" class="badge badge--blue" style="font-size: 0.85rem; margin-bottom: 0.4rem;">#SR-2026-000</span>
+                <h2 id="detail-title" style="font-size: var(--text-xl); margin: 0;">Titre</h2>
+              </div>
+              <span id="detail-status-badge" class="status-pill badge--pending">En attente</span>
+            </div>
+
+            <img id="detail-before-photo" class="agent-detail-photo" src="" alt="Photographie initiale du signalement">
+
+            <dl class="detail-meta-grid">
+              <div class="detail-meta-item"><dt>Catégorie</dt><dd id="detail-category">—</dd></div>
+              <div class="detail-meta-item"><dt>Quartier</dt><dd id="detail-quartier">—</dd></div>
+              <div class="detail-meta-item"><dt>Adresse / repère</dt><dd id="detail-adresse">—</dd></div>
+              <div class="detail-meta-item"><dt>Date de signalement</dt><dd id="detail-date">—</dd></div>
+            </dl>
+
+            <div>
+              <h3 class="detail-block__title">Description citoyenne</h3>
+              <p id="detail-description" class="detail-block__text"></p>
+            </div>
+          </article>
+
+          <article class="agent-detail-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <h2 style="font-size: var(--text-lg); margin: 0;">Localisation sur place</h2>
+              <a id="detail-osm-link" class="text-link text-link--blue" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <span>Ouvrir dans OpenStreetMap</span>
+                <i data-lucide="external-link" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div id="agent-detail-map" class="agent-detail-map" aria-label="Carte de localisation du signalement"></div>
+          </article>
+        </div>
+
+        <!-- Colonne droite : mise à jour statut & photo après nettoyage -->
+        <aside style="display: flex; flex-direction: column; gap: var(--space-5);">
+          <form id="agent-update-form" class="agent-detail-card" novalidate>
+            <h2 style="font-size: var(--text-lg); margin: 0;">Mettre à jour l’intervention</h2>
+
+            <div id="agent-confirm-banner" class="agent-confirm-banner" role="status" hidden></div>
+
+            <div class="form-group">
+              <label class="form-label" for="agent-statut">Statut du dossier</label>
+              <select id="agent-statut" class="form-select">
+                <option value="en_attente">En attente</option>
+                <option value="en_cours">En cours de traitement</option>
+                <option value="traite">Traité</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="agent-note">Compte-rendu d’intervention</label>
+              <textarea id="agent-note" class="form-textarea" placeholder="Indiquez l’action réalisée ou prévue sur place…"></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label class="form-label" for="after-photo-input">Photo après nettoyage</label>
+                <span class="form-optional">Preuve de résolution</span>
+              </div>
+
+              <div id="after-dropzone" class="photo-dropzone" role="button" tabindex="0" aria-label="Ajouter une photo après nettoyage">
+                <span class="photo-dropzone__icon" aria-hidden="true">
+                  <i data-lucide="camera"></i>
+                </span>
+                <span class="photo-dropzone__title">Ajouter la photo après nettoyage</span>
+                <span class="photo-dropzone__hint">Cliquez ou glissez-déposez une image</span>
+              </div>
+              <input id="after-photo-input" type="file" accept="image/*" class="sr-only">
+
+              <div id="after-preview-box" class="photo-preview" hidden>
+                <img id="after-preview-img" class="photo-preview__img" src="" alt="Aperçu de la photo après nettoyage">
+                <div class="photo-preview__actions">
+                  <span class="photo-preview__name">Photo prête à enregistrer</span>
+                  <div class="photo-preview__btns">
+                    <button id="btn-change-after" type="button" class="btn btn-outline btn-sm">Modifier</button>
+                    <button id="btn-remove-after" type="button" class="btn btn-outline btn-sm">Supprimer</button>
+                  </div>
+                </div>
+              </div>
+              <p id="error-after-photo" class="form-error" role="alert"></p>
+            </div>
+
+            <div class="agent-resolve-actions">
+              <button type="submit" class="btn btn-blue" style="width: 100%;">
+                <i data-lucide="save" aria-hidden="true"></i>
+                <span>Enregistrer la mise à jour</span>
+              </button>
+              <button id="btn-confirm-resolve" type="button" class="btn btn-primary" style="width: 100%;">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>Confirmer la résolution (Traité)</span>
+              </button>
+            </div>
+          </form>
+
+          <article id="after-photo-current" class="agent-detail-card" hidden>
+            <h3 class="detail-block__title" style="margin: 0;">Photo « Après » enregistrée</h3>
+            <img id="after-photo-current-img" class="agent-detail-photo" src="" alt="Photo après nettoyage enregistrée">
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="../../data/signalements.js" defer></script>
+  <script src="../../js/storage.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/agent-auth.js" defer></script>
+  <script src="../../js/agent.js" defer></script>
+</body>
+</html>

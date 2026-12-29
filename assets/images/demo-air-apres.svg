@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire après intervention — Air assaini">
+  <rect width="640" height="400" fill="#ECF4FA"/>
+  <rect y="290" width="640" height="110" fill="#E3EFE9"/>
+  <!-- Bâtiments lumineux sous ciel dégagé -->
+  <rect x="116" y="204" width="76" height="86" rx="4" fill="#FFFFFF"/>
+  <rect x="206" y="172" width="64" height="118" rx="4" fill="#145C43" fill-opacity="0.82"/>
+  <rect x="284" y="218" width="84" height="72" rx="4" fill="#A8D5B5"/>
+  <rect x="382" y="186" width="56" height="104" rx="4" fill="#1B5E8A" fill-opacity="0.76"/>
+  <rect x="452" y="208" width="74" height="82" rx="4" fill="#FFFFFF"/>
+  <!-- Brise pure -->
+  <path d="M132 108H378C398 108 408 98 408 86" fill="none" stroke="#1B5E8A" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+  <path d="M192 140H480" fill="none" stroke="#145C43" stroke-width="5" stroke-linecap="round" stroke-opacity="0.38"/>
+  <!-- Validation -->
+  <circle cx="510" cy="108" r="24" fill="#145C43"/>
+  <path d="M500 108L507 115L521 101" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

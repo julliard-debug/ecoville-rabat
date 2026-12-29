@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr" data-base-path="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faire un signalement — Ecoville Rabat</title>
+  <meta name="description" content="Signalez une pollution ou un dépôt de déchets à Rabat avec description, photographie et localisation précise sur carte interactive.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Typographies : Manrope (titres) et Inter (textes et données) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS (carte interactive centrée sur Rabat) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Design system Ecoville Rabat -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="signalement">
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- Header – Navigation commune -->
+  <header class="site-header" id="site-header">
+    <div class="navbar-shell">
+      <div class="container navbar">
+        <div class="nav-start">
+          <button
+            id="nav-back-top"
+            class="nav-top-btn"
+            type="button"
+            aria-label="Retour en haut de la page"
+            title="Retour en haut"
+          >
+            <i data-lucide="arrow-up" aria-hidden="true"></i>
+          </button>
+
+          <a class="brand" href="../index.html" aria-label="Ecoville Rabat — Retour à l'accueil">
+            <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
+            <span class="brand__text">
+              <span class="brand__name">Ecoville</span>
+              <span class="brand__sub">Rabat</span>
+            </span>
+          </a>
+        </div>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale">
+          <ul class="nav-links">
+            <li><a class="nav-link" data-nav-page="accueil" href="../index.html">Accueil</a></li>
+            <li><a class="nav-link" data-nav-page="suivi" href="suivi.html">Suivi</a></li>
+            <li><a class="nav-link" data-nav-page="eco-gestes" href="eco-gestes.html">Éco-gestes</a></li>
+            <li><a class="nav-link" data-nav-page="droit" href="droit-environnement.html">Droit</a></li>
+            <li><a class="nav-link" data-nav-page="statistiques" href="statistiques.html">Statistiques</a></li>
+            <li><a class="nav-link" data-nav-page="agent" href="agent/connexion.html">Espace agent</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm nav-cta" href="signalement.html" aria-current="page">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span>Faire un signalement</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+    <!-- En-tête de page intérieure -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero__corner" aria-hidden="true">
+        <svg viewBox="0 0 540 215" preserveAspectRatio="xMaxYMin slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="report-hero-clip">
+              <path d="M72 0 H540 V215 H190 C120 176 80 96 72 0 Z"></path>
+            </clipPath>
+          </defs>
+          <path d="M52 0 H540 V215 H160 C96 170 58 92 52 0 Z" fill="#E2F2E7"></path>
+          <image
+            href="../assets/images/environnement.jpg"
+            x="60"
+            y="0"
+            width="480"
+            height="215"
+            preserveAspectRatio="xMidYMin slice"
+            clip-path="url(#report-hero-clip)"
+          ></image>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="page-hero__content">
+          <span class="section-pill">
+            <i data-lucide="flag" aria-hidden="true"></i>
+            <span>Signalement citoyen</span>
+          </span>
+          <h1 id="page-title" class="page-hero__title">Signaler un problème environnemental</h1>
+          <p class="page-hero__subtitle">
+            Aidez-nous à garder Rabat propre en décrivant précisément la pollution constatée,
+            en ajoutant une photo et en indiquant son emplacement sur la carte.
+          </p>
+          <span class="section-accent-bar" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire interactif de signalement -->
+    <section class="report-section" id="report-form-section">
+      <div class="container">
+        <form id="signalement-form" class="report-card" novalidate>
+          <div class="report-grid">
+            <!-- Colonne gauche : informations & photo -->
+            <div class="report-col">
+              <div class="form-group">
+                <label class="form-label" for="categorie">
+                  Catégorie du problème <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="categorie" name="categorie" class="form-select" required>
+                  <option value="">Choisir une catégorie…</option>
+                </select>
+                <p id="error-categorie" class="form-error" role="alert"></p>
+              </div>
+
+              <!-- Indication dynamique de l'autorité compétente (Objectif 1) -->
+              <div id="autorite-info" class="authority-box" hidden>
+                <i data-lucide="building-2" aria-hidden="true"></i>
+                <div>
+                  <strong>Organisme compétent à Rabat</strong>
+                  <span id="autorite-text"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="titre">
+                  Titre du signalement <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="titre"
+                  name="titre"
+                  type="text"
+                  class="form-control"
+                  maxlength="120"
+                  placeholder="Ex. : Dépôt sauvage près du parc"
+                  required
+                >
+                <p id="error-titre" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="description">
+                    Description détaillée <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <span id="description-count" class="form-optional">0 / 600</span>
+                </div>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-textarea"
+                  maxlength="600"
+                  placeholder="Décrivez la nature du problème, son ampleur et tout repère utile…"
+                  required
+                ></textarea>
+                <p class="form-hint">Minimum 15 caractères pour faciliter l’intervention.</p>
+                <p id="error-description" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="photo-input">Photographie</label>
+                  <span class="form-optional">Optionnelle &bull; JPG, PNG, WebP</span>
+                </div>
+
+                <!-- Zone cliquable / glisser-déposer -->
+                <div
+                  id="photo-dropzone"
+                  class="photo-dropzone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Ajouter une photographie du problème"
+                >
+                  <span class="photo-dropzone__icon" aria-hidden="true">
+                    <i data-lucide="camera"></i>
+                  </span>
+                  <span class="photo-dropzone__title">Cliquez pour ajouter une photo ou glissez-déposez</span>
+                  <span class="photo-dropzone__hint">L’image est automatiquement redimensionnée pour un envoi rapide.</span>
+                </div>
+
+                <!-- Input fichier réel (masqué visuellement) -->
+                <input
+                  id="photo-input"
+                  name="photo"
+                  type="file"
+                  accept="image/*"
+                  class="sr-only"
+                >
+
+                <!-- Prévisualisation avec modifier / supprimer -->
+                <div id="photo-preview-box" class="photo-preview" hidden>
+                  <img id="photo-preview-img" class="photo-preview__img" src="" alt="Aperçu de la photo sélectionnée">
+                  <div class="photo-preview__actions">
+                    <span id="photo-preview-name" class="photo-preview__name"></span>
+                    <div class="photo-preview__btns">
+                      <button id="btn-change-photo" type="button" class="btn btn-outline btn-sm">
+                        <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                        <span>Modifier</span>
+                      </button>
+                      <button id="btn-remove-photo" type="button" class="btn btn-outline btn-sm">
+                        <i data-lucide="trash-2" aria-hidden="true"></i>
+                        <span>Supprimer</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p id="error-photo" class="form-error" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- Colonne droite : carte Leaflet & localisation -->
+            <div class="report-col">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span class="form-label">
+                    Localisation sur la carte <span class="form-required" aria-hidden="true">*</span>
+                  </span>
+                  <span class="form-optional">Cliquez pour placer le repère</span>
+                </div>
+
+                <div class="map-box">
+                  <div id="signalement-map" class="signalement-map" aria-label="Carte interactive de Rabat pour sélectionner la localisation"></div>
+
+                  <div class="map-toolbar">
+                    <button id="btn-geolocate" type="button" class="btn btn-outline btn-sm">
+                      <i data-lucide="crosshair" aria-hidden="true"></i>
+                      <span>Utiliser ma position</span>
+                    </button>
+                    <span class="coords-display">
+                      <i data-lucide="map-pin" aria-hidden="true"></i>
+                      <span id="coords-text">Aucun point sélectionné</span>
+                    </span>
+                  </div>
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+                <p id="error-coords" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="quartier">
+                  Quartier <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="quartier" name="quartier" class="form-select" required>
+                  <option value="">Choisir un quartier de Rabat…</option>
+                </select>
+                <p id="error-quartier" class="form-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="adresse">
+                  Adresse ou repère précis <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="adresse"
+                  name="adresse"
+                  type="text"
+                  class="form-control"
+                  maxlength="160"
+                  placeholder="Ex. : Avenue Fal Ould Oumeir, face au jardin"
+                  required
+                >
+                <p id="error-adresse" class="form-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="form-actions">
+            <button id="btn-reset-form" type="button" class="btn btn-outline btn-lg">
+              <span>Annuler</span>
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Envoyer mon signalement</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Panneau de confirmation (affiché en JavaScript après soumission réussie) -->
+    <section class="report-section" id="confirmation-section" aria-labelledby="confirm-title" hidden>
+      <div class="container">
+        <div class="confirmation-card">
+          <span class="confirmation-card__icon" aria-hidden="true">
+            <i data-lucide="check-circle-2"></i>
+          </span>
+          <h2 id="confirm-title" class="confirmation-card__title">Votre signalement a bien été enregistré</h2>
+          <p class="confirmation-card__subtitle">
+            Conservez votre identifiant unique ci-dessous pour suivre l’avancement de la prise en charge.
+          </p>
+
+          <div class="confirm-id-box">
+            <span class="confirm-id-box__label">Identifiant :</span>
+            <span id="confirm-id" class="confirm-id-box__value">SR-2026-000</span>
+            <button id="btn-copy-id" type="button" class="btn btn-outline btn-sm">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Copier</span>
+            </button>
+          </div>
+
+          <div class="confirm-summary">
+            <dl id="confirm-summary" class="confirm-summary__list"></dl>
+            <img id="confirm-photo" class="confirm-summary__photo" src="" alt="Photographie du signalement enregistré">
+          </div>
+
+          <div class="confirmation-actions">
+            <button id="btn-new-report" type="button" class="btn btn-outline btn-lg">
+              <span>Faire un autre signalement</span>
+            </button>
+            <a id="confirm-track-link" class="btn btn-primary btn-lg" href="suivi.html">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <span>Suivre ce signalement</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer commun -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
+            <span class="brand__text">
+              <span class="brand__name">Ecoville</span>
+              <span class="brand__sub">Rabat</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Plateforme numérique citoyenne de sensibilisation et de signalement des pollutions à
+            Rabat, développée en Master Droit de l’environnement et développement durable.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="signalement.html">Faire un signalement</a></li>
+            <li><a href="suivi.html">Suivi des signalements</a></li>
+            <li><a href="eco-gestes.html">Éco-gestes</a></li>
+            <li><a href="statistiques.html">Tableau de bord</a></li>
+            <li><a href="agent/connexion.html">Espace agent</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Rubriques juridiques</h2>
+          <ul class="footer-links">
+            <li><a href="droit-environnement.html">Droit de l’environnement</a></li>
+            <li><a href="droit-environnement.html#loi-28-00">Loi n° 28-00 (Déchets)</a></li>
+            <li><a href="droit-environnement.html#loi-11-03">Loi n° 11-03 (Protection)</a></li>
+            <li><a href="droit-environnement.html#mentions-legales">Mentions légales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact</h2>
+          <ul class="footer-contact">
+            <li class="footer-contact__item">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>contact@ecoville-rabat.ma</span>
+            </li>
+            <li class="footer-contact__item">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Rabat, Royaume du Maroc</span>
+            </li>
+          </ul>
+          <button class="footer-reset-btn" type="button" data-action="reset-demo">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Réinitialiser les données</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
+        <span>Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordre : icônes, Leaflet, données, stockage, navigation, page) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="../data/signalements.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/signalement.js" defer></script>
+</body>
+</html>

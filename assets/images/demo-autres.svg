@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire catégorie Autres problèmes environnementaux">
+  <rect width="640" height="400" fill="#F2F5EF"/>
+  <rect y="294" width="640" height="106" fill="#DDE9E0"/>
+  <!-- Grille urbaine et marqueur de signalement -->
+  <g stroke="#CBD8CE" stroke-width="2">
+    <line x1="160" y1="110" x2="160" y2="294"/>
+    <line x1="320" y1="110" x2="320" y2="294"/>
+    <line x1="480" y1="110" x2="480" y2="294"/>
+    <line x1="120" y1="196" x2="520" y2="196"/>
+  </g>
+  <!-- Feuille / environnement -->
+  <circle cx="320" cy="196" r="64" fill="#FFFFFF" stroke="#145C43" stroke-width="3"/>
+  <path d="M320 154C344 168 352 192 339 216C333 227 324 233 320 235C316 233 307 227 301 216C288 192 296 168 320 154Z" fill="#145C43"/>
+  <path d="M320 170V242" stroke="#A8D5B5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="372" cy="150" r="14" fill="#E9A23B"/>
+  <rect x="28" y="28" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#D8E2DC"/>
+  <circle cx="46" cy="44" r="5" fill="#145C43"/>
+  <rect x="60" y="40" width="112" height="8" rx="4" fill="#263A30" fill-opacity="0.72"/>
+</svg>

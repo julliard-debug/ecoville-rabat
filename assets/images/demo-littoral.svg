@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire catégorie Pollution du littoral">
+  <rect width="640" height="400" fill="#EDF3EE"/>
+  <!-- Soleil doux -->
+  <circle cx="508" cy="98" r="34" fill="#FDF3E1"/>
+  <circle cx="508" cy="98" r="22" fill="#E9A23B" fill-opacity="0.35"/>
+  <!-- Océan Atlantique -->
+  <rect y="198" width="640" height="106" fill="#C9E1D6"/>
+  <path d="M0 226C100 212 200 240 300 226C400 212 500 240 640 226" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.8"/>
+  <path d="M0 264C120 250 240 278 360 264C480 250 560 270 640 264" fill="none" stroke="#145C43" stroke-width="3" stroke-opacity="0.22"/>
+  <!-- Plage / côte -->
+  <path d="M0 288Q220 270 420 296T640 288V400H0Z" fill="#E7DFCD"/>
+  <path d="M0 300Q220 282 420 308T640 300" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.7"/>
+  <!-- Phare sobre évoquant la côte de Rabat -->
+  <g transform="translate(150, 108)">
+    <polygon points="18,90 42,90 36,24 24,24" fill="#FFFFFF" stroke="#145C43" stroke-width="2.5"/>
+    <rect x="22" y="14" width="16" height="10" fill="#145C43"/>
+    <polygon points="30,4 19,14 41,14" fill="#E9A23B"/>
+    <rect x="25" y="42" width="10" height="12" fill="#145C43"/>
+    <rect x="23" y="66" width="14" height="24" fill="#145C43" fill-opacity="0.16"/>
+  </g>
+  <rect x="28" y="28" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#D8E2DC"/>
+  <circle cx="46" cy="44" r="5" fill="#145C43"/>
+  <rect x="60" y="40" width="112" height="8" rx="4" fill="#263A30" fill-opacity="0.72"/>
+</svg>

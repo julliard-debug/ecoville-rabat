@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire catégorie Nuisances sonores">
+  <rect width="640" height="400" fill="#F2F5EF"/>
+  <rect y="300" width="640" height="100" fill="#E1EAE3"/>
+  <!-- Ondes sonores sobres -->
+  <g transform="translate(320, 198)">
+    <circle cx="0" cy="0" r="108" fill="none" stroke="#A8D5B5" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle cx="0" cy="0" r="76" fill="none" stroke="#145C43" stroke-width="3" stroke-opacity="0.45"/>
+    <circle cx="0" cy="0" r="46" fill="#FFFFFF" stroke="#145C43" stroke-width="3"/>
+    <!-- Barres audio minimalistes -->
+    <rect x="-20" y="-12" width="6" height="24" rx="3" fill="#145C43"/>
+    <rect x="-9" y="-22" width="6" height="44" rx="3" fill="#E9A23B"/>
+    <rect x="2" y="-16" width="6" height="32" rx="3" fill="#145C43"/>
+    <rect x="13" y="-8" width="6" height="16" rx="3" fill="#145C43"/>
+  </g>
+  <rect x="28" y="28" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#D8E2DC"/>
+  <circle cx="46" cy="44" r="5" fill="#E9A23B"/>
+  <rect x="60" y="40" width="112" height="8" rx="4" fill="#263A30" fill-opacity="0.72"/>
+</svg>

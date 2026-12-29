@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr" data-base-path="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord environnemental — Ecoville Rabat</title>
+  <meta name="description" content="Visualisez les statistiques calculées en temps réel sur les signalements environnementaux de Rabat : totaux, statuts, catégories et évolution mensuelle.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="statistiques">
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- Header commun -->
+  <header class="site-header" id="site-header">
+    <div class="navbar-shell">
+      <div class="container navbar">
+        <div class="nav-start">
+          <button id="nav-back-top" class="nav-top-btn" type="button" aria-label="Retour en haut de la page" title="Retour en haut">
+            <i data-lucide="arrow-up" aria-hidden="true"></i>
+          </button>
+
+          <a class="brand" href="../index.html" aria-label="Ecoville Rabat — Retour à l'accueil">
+            <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
+            <span class="brand__text">
+              <span class="brand__name">Ecoville</span>
+              <span class="brand__sub">Rabat</span>
+            </span>
+          </a>
+        </div>
+
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale">
+          <ul class="nav-links">
+            <li><a class="nav-link" data-nav-page="accueil" href="../index.html">Accueil</a></li>
+            <li><a class="nav-link" data-nav-page="suivi" href="suivi.html">Suivi</a></li>
+            <li><a class="nav-link" data-nav-page="eco-gestes" href="eco-gestes.html">Éco-gestes</a></li>
+            <li><a class="nav-link" data-nav-page="droit" href="droit-environnement.html">Droit</a></li>
+            <li><a class="nav-link is-active" data-nav-page="statistiques" href="statistiques.html">Statistiques</a></li>
+            <li><a class="nav-link" data-nav-page="agent" href="agent/connexion.html">Espace agent</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm nav-cta" href="signalement.html">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span>Faire un signalement</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero__corner" aria-hidden="true">
+        <svg viewBox="0 0 540 215" preserveAspectRatio="xMaxYMin slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="stats-hero-clip">
+              <path d="M72 0 H540 V215 H190 C120 176 80 96 72 0 Z"></path>
+            </clipPath>
+          </defs>
+          <path d="M52 0 H540 V215 H160 C96 170 58 92 52 0 Z" fill="#ECF4FA"></path>
+          <image href="../assets/images/Avenue-Mohamed-V-Rabat.jpg" x="60" y="0" width="480" height="215" preserveAspectRatio="xMidYMin slice" clip-path="url(#stats-hero-clip)"></image>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="page-hero__content">
+          <span class="section-pill section-pill--blue">
+            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+            <span>Tableau de bord</span>
+          </span>
+          <h1 id="page-title" class="page-hero__title">Tableau de bord environnemental</h1>
+          <p class="page-hero__subtitle">
+            Indicateurs calculés dynamiquement à partir des signalements enregistrés dans la
+            plateforme : répartition par catégorie, statuts et évolution mensuelle.
+          </p>
+          <span class="section-accent-bar section-accent-bar--blue" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <!-- Panneau KPI unifié -->
+        <div class="kpi-panel">
+          <article class="kpi-item">
+            <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
+              <i data-lucide="inbox"></i>
+            </span>
+            <div class="kpi-item__body">
+              <span id="dash-total" class="kpi-item__value">0</span>
+              <span class="kpi-item__label">Total des signalements</span>
+            </div>
+          </article>
+
+          <article class="kpi-item">
+            <span class="icon-box icon-box--circle icon-box--green" aria-hidden="true">
+              <i data-lucide="check-circle-2"></i>
+            </span>
+            <div class="kpi-item__body">
+              <span id="dash-traites" class="kpi-item__value">0</span>
+              <span class="kpi-item__label">Traités (<strong id="dash-taux">0 %</strong>)</span>
+            </div>
+          </article>
+
+          <article class="kpi-item">
+            <span class="icon-box icon-box--circle icon-box--amber" aria-hidden="true">
+              <i data-lucide="clock"></i>
+            </span>
+            <div class="kpi-item__body">
+              <span id="dash-attente" class="kpi-item__value">0</span>
+              <span class="kpi-item__label">En attente</span>
+            </div>
+          </article>
+
+          <article class="kpi-item">
+            <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
+              <i data-lucide="loader-circle"></i>
+            </span>
+            <div class="kpi-item__body">
+              <span id="dash-encours" class="kpi-item__value">0</span>
+              <span class="kpi-item__label">En cours de traitement</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Graphiques Chart.js -->
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h2 class="chart-card__title">Répartition par catégorie</h2>
+                <p class="chart-card__subtitle">Part de chaque type de pollution signalé</p>
+              </div>
+              <span class="badge badge--green">Dynamique</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-categories" aria-label="Graphique de répartition par catégorie"></canvas>
+            </div>
+            <div id="category-breakdown" class="category-breakdown"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h2 class="chart-card__title">Évolution des signalements</h2>
+                <p class="chart-card__subtitle">Nombre de dossiers enregistrés par mois</p>
+              </div>
+              <span class="badge badge--blue">Mensuel</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-evolution" aria-label="Graphique d’évolution des signalements dans le temps"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card chart-card--full">
+            <div class="chart-card__header">
+              <div>
+                <h2 class="chart-card__title">Signalements par quartier de Rabat</h2>
+                <p class="chart-card__subtitle">Classement des zones les plus représentées dans les dossiers enregistrés</p>
+              </div>
+              <a class="text-link text-link--blue" href="suivi.html">
+                <span>Voir la liste détaillée</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="chart-wrap chart-wrap--bar">
+              <canvas id="chart-quartiers" aria-label="Graphique des signalements par quartier"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer commun -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
+            <span class="brand__text">
+              <span class="brand__name">Ecoville</span>
+              <span class="brand__sub">Rabat</span>
+            </span>
+          </a>
+          <p class="footer-brand__desc">
+            Plateforme numérique citoyenne de sensibilisation et de signalement des pollutions à
+            Rabat, développée en Master Droit de l’environnement et développement durable.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="signalement.html">Faire un signalement</a></li>
+            <li><a href="suivi.html">Suivi des signalements</a></li>
+            <li><a href="eco-gestes.html">Éco-gestes</a></li>
+            <li><a href="statistiques.html">Tableau de bord</a></li>
+            <li><a href="agent/connexion.html">Espace agent</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Rubriques juridiques</h2>
+          <ul class="footer-links">
+            <li><a href="droit-environnement.html">Droit de l’environnement</a></li>
+            <li><a href="droit-environnement.html#loi-28-00">Loi n° 28-00 (Déchets)</a></li>
+            <li><a href="droit-environnement.html#loi-11-03">Loi n° 11-03 (Protection)</a></li>
+            <li><a href="droit-environnement.html#mentions-legales">Mentions légales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact</h2>
+          <ul class="footer-contact">
+            <li class="footer-contact__item">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>contact@ecoville-rabat.ma</span>
+            </li>
+            <li class="footer-contact__item">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Rabat, Royaume du Maroc</span>
+            </li>
+          </ul>
+          <button class="footer-reset-btn" type="button" data-action="reset-demo">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Réinitialiser les données</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
+        <span>Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="../data/signalements.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/statistiques.js" defer></script>
+</body>
+</html>

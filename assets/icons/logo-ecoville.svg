@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Logo Ecoville Rabat">
+  <!-- Double feuille épurée fidèle au mockup -->
+  <path d="M18.2 34C10.5 31.2 5.5 23.8 6 14.5C13.8 14.8 19.6 19.4 20.4 27.6C20.6 29.8 20.1 32 18.2 34Z" fill="#145C43"/>
+  <path d="M19.8 34C27.8 30.8 34.4 22.8 34 8C23.5 8.5 16.8 14.8 16.6 25.4C16.6 28.6 17.6 31.6 19.8 34Z" fill="#1F7A59"/>
+  <path d="M20.2 32.5C22.4 25.5 26.2 19 31.2 13.5" fill="none" stroke="#A8D5B5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17.8 31.8C15.5 26.5 12.6 22 9 18.4" fill="none" stroke="#A8D5B5" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M19.6 34C19.6 35.8 19.2 37.2 18.5 38.2" fill="none" stroke="#145C43" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

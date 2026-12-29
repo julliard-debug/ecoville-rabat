@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Visuel provisoire après nettoyage — Déchets évacués">
+  <rect width="640" height="400" fill="#F2F8F5"/>
+  <rect y="292" width="640" height="108" fill="#E3EFE9"/>
+  <!-- Trottoir dégagé et propre -->
+  <line x1="0" y1="292" x2="640" y2="292" stroke="#C5D8CE" stroke-width="2"/>
+  <!-- Conteneur de tri propre et aligné -->
+  <g transform="translate(262, 134)">
+    <rect x="0" y="34" width="116" height="128" rx="6" fill="#145C43"/>
+    <rect x="-6" y="18" width="128" height="20" rx="4" fill="#0E4632"/>
+    <rect x="42" y="8" width="32" height="10" rx="3" fill="#0E4632"/>
+    <circle cx="58" cy="98" r="24" fill="#FFFFFF" fill-opacity="0.18"/>
+    <path d="M48 98L55 105L69 91" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Arbres / végétation urbaine -->
+  <circle cx="122" cy="240" r="34" fill="#A8D5B5"/>
+  <rect x="118" y="266" width="8" height="28" rx="2" fill="#54645E"/>
+  <circle cx="520" cy="236" r="38" fill="#A8D5B5"/>
+  <rect x="516" y="266" width="8" height="28" rx="2" fill="#54645E"/>
+  <!-- Éclat de propreté discret -->
+  <path d="M424 114L429 128L443 133L429 138L424 152L419 138L405 133L419 128Z" fill="#145C43" fill-opacity="0.28"/>
+</svg>
