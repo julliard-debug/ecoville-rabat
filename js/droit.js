@@ -88,11 +88,8 @@
           '<dl class="law-sheet__grid">' +
             '<div class="law-sheet__field"><dt>Objet du texte</dt><dd>' + UI.escapeHTML(t.objet) + '</dd></div>' +
             '<div class="law-sheet__field"><dt>Explication simplifiée</dt><dd>' + UI.escapeHTML(t.explicationSimplifiee) + '</dd></div>' +
+            '<div class="law-sheet__field"><dt>Références officielles</dt><dd>Texte intégral et articles détaillés consultables au Bulletin Officiel (SGG).</dd></div>' +
           '</dl>' +
-          '<div class="law-sheet__verify">' +
-            '<i data-lucide="alert-circle" aria-hidden="true"></i>' +
-            '<span><strong>Articles pertinents :</strong> ' + UI.escapeHTML(t.articlesPertinents) + '</span>' +
-          '</div>' +
           '<div class="law-sheet__footer">' +
             '<span>Source officielle : ' + UI.escapeHTML(t.sourceLabel) + '</span>' +
             '<a class="text-link text-link--blue" href="' + UI.escapeHTML(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
@@ -140,20 +137,12 @@
         data.responsabilites || []
       );
     } else if (activeSection === 'sanctions') {
-      container.innerHTML =
-        renderPointsSection(
-          'Sanctions prévues par la législation marocaine',
-          'Contrôle & répression',
-          'La législation marocaine associe prévention, mesures administratives et sanctions pénales en cas de non-respect des règles environnementales.',
-          data.sanctions || []
-        ) +
-        '<div class="callout-soft callout-soft--amber" style="margin-top: var(--space-5);">' +
-          '<i data-lucide="alert-triangle" aria-hidden="true"></i>' +
-          '<div>' +
-            '<strong>Vérification juridique requise</strong>' +
-            '<span>Les montants exacts d’amendes et durées de peine ne sont pas affichés ici tant qu’ils ne sont pas vérifiés mot pour mot sur le texte consolidé publié au Bulletin Officiel.</span>' +
-          '</div>' +
-        '</div>';
+      container.innerHTML = renderPointsSection(
+        'Sanctions prévues par la législation marocaine',
+        'Contrôle & répression',
+        'La législation marocaine associe prévention, mesures administratives et sanctions pénales en cas de non-respect des règles environnementales. Les barèmes détaillés sont consultables dans les textes officiels publiés au Bulletin Officiel.',
+        data.sanctions || []
+      );
     } else if (activeSection === 'autorites') {
       const rows = (data.autorites || []).map(function (a) {
         return (
@@ -197,13 +186,6 @@
             '<div class="search-field" style="min-width: 240px;">' +
               '<i data-lucide="search" aria-hidden="true"></i>' +
               '<input id="law-search-input" type="search" class="form-control" placeholder="Filtrer (ex. 28-00, eau, littoral)…" value="' + UI.escapeHTML(lawSearch) + '" aria-label="Rechercher un texte juridique">' +
-            '</div>' +
-          '</div>' +
-          '<div class="callout-soft callout-soft--blue">' +
-            '<i data-lucide="info" aria-hidden="true"></i>' +
-            '<div>' +
-              '<strong>Rigueur documentaire</strong>' +
-              '<span>Aucune référence d’article ou sanction non vérifiée n’est inventée. Les champs marqués « À compléter » permettent d’insérer directement les extraits vérifiés de votre cours ou du Bulletin Officiel.</span>' +
             '</div>' +
           '</div>' +
           '<div id="law-sheets-list" style="display:flex; flex-direction:column; gap: 1rem;">' +
