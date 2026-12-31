@@ -7,13 +7,21 @@
    ========================================================================== */
 
 (function () {
-  function getCategoryInfo(catId) {
-    return (window.Ecoville.CATEGORIES || []).find(function (c) {
-      return c.id === catId;
-    }) || { id: catId, label: catId, icon: 'alert-circle' };
+  function t(key, params) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key, params) : key;
   }
 
-  function getStatusInfo(statusId) {
+  function getCategoryInfo(catId) {
+    const raw = (window.Ecoville.CATEGORIES || []).find(function (c) {
+      return c.id === catId;
+    }) || { id: catId, label: catId, icon: 'alert-circle' };
+    return window.Ecoville.I18n ? window.Ecoville.I18n.getCategory(raw) : raw;
+  }
+
+  function getStatusInfo(statusId, shortMode) {
+    if (window.Ecoville.I18n) {
+      return window.Ecoville.I18n.getStatus(statusId, shortMode);
+    }
     const statuts = window.Ecoville.STATUTS || {};
     return statuts[statusId] || statuts.en_attente;
   }
@@ -47,7 +55,7 @@
     const agent = window.Ecoville.AgentAuth.getAgent();
     const userLabel = document.getElementById('agent-user-name');
     if (agent && userLabel) {
-      userLabel.textContent = agent.fullName;
+      userLabel.textContent = t('agent.dash.teamName');
     }
     document.querySelectorAll('[data-action="agent-logout"]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -73,13 +81,20 @@
     const fillBtn = document.getElementById('btn-fill-creds');
 
     if (toggleBtn && passInput) {
+      const updateToggleAria = function () {
+        const isPass = passInput.type === 'password';
+        toggleBtn.setAttribute('aria-label', t(isPass ? 'agent.login.showPassword' : 'agent.login.hidePassword'));
+      };
+
       toggleBtn.addEventListener('click', function () {
         const isPass = passInput.type === 'password';
         passInput.type = isPass ? 'text' : 'password';
-        toggleBtn.setAttribute('aria-label', isPass ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        updateToggleAria();
         toggleBtn.innerHTML = '<i data-lucide="' + (isPass ? 'eye-off' : 'eye') + '" aria-hidden="true"></i>';
         window.Ecoville.UI.refreshIcons();
       });
+
+      document.addEventListener('ecoville:lang-changed', updateToggleAria);
     }
 
     if (fillBtn) {
@@ -107,6 +122,12 @@
       });
     }
 
+    document.addEventListener('ecoville:lang-changed', function () {
+      if (errorEl && errorEl.textContent) {
+        errorEl.textContent = t('agent.login.error');
+      }
+    });
+
     window.Ecoville.UI.refreshIcons();
   }
 
@@ -127,33 +148,71 @@
     let agentMap = null;
     let markersLayer = null;
 
-    // Remplissage des filtres
-    (window.Ecoville.CATEGORIES || []).forEach(function (cat) {
-      const opt = document.createElement('option');
-      opt.value = cat.id;
-      opt.textContent = cat.label;
-      catFilter.appendChild(opt);
-    });
+    function populateFilters(preserveSelection) {
+      const I18n = window.Ecoville.I18n;
+      const prevCat = preserveSelection ? catFilter.value : 'all';
+      const prevStatus = preserveSelection ? statusFilter.value : 'all';
+      const prevQuart = preserveSelection ? quartierFilter.value : 'all';
 
-    (window.Ecoville.QUARTIERS_RABAT || []).forEach(function (q) {
-      const opt = document.createElement('option');
-      opt.value = q.name;
-      opt.textContent = q.name;
-      quartierFilter.appendChild(opt);
-    });
+      catFilter.innerHTML = '';
+      const catAll = document.createElement('option');
+      catAll.value = 'all';
+      catAll.textContent = t('agent.dash.filterCatAll');
+      catFilter.appendChild(catAll);
+      (window.Ecoville.CATEGORIES || []).forEach(function (rawCat) {
+        const cat = I18n ? I18n.getCategory(rawCat) : rawCat;
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = cat.label;
+        catFilter.appendChild(opt);
+      });
+      catFilter.value = prevCat || 'all';
+
+      statusFilter.innerHTML = '';
+      [
+        { value: 'all', label: t('agent.dash.filterStatusAll') },
+        { value: 'en_attente', label: t('agent.dash.filterStatusPending') },
+        { value: 'en_cours', label: t('agent.dash.filterStatusProgress') },
+        { value: 'traite', label: t('agent.dash.filterStatusResolved') }
+      ].forEach(function (entry) {
+        const opt = document.createElement('option');
+        opt.value = entry.value;
+        opt.textContent = entry.label;
+        statusFilter.appendChild(opt);
+      });
+      statusFilter.value = prevStatus || 'all';
+
+      quartierFilter.innerHTML = '';
+      const qAll = document.createElement('option');
+      qAll.value = 'all';
+      qAll.textContent = t('agent.dash.filterDistrictAll');
+      quartierFilter.appendChild(qAll);
+      (window.Ecoville.QUARTIERS_RABAT || []).forEach(function (q) {
+        const opt = document.createElement('option');
+        opt.value = q.name;
+        opt.textContent = I18n ? I18n.getDistrictLabel(q.name) : q.name;
+        quartierFilter.appendChild(opt);
+      });
+      quartierFilter.value = prevQuart || 'all';
+    }
+
+    function renderMapOfflineFallback(container) {
+      const UI = window.Ecoville.UI;
+      container.innerHTML =
+        '<div class="map-fallback">' +
+          '<i data-lucide="wifi-off" aria-hidden="true"></i>' +
+          '<strong>' + UI.escapeHTML(t('agent.dash.mapOfflineTitle')) + '</strong>' +
+          '<span>' + UI.escapeHTML(t('agent.dash.mapOfflineText')) + '</span>' +
+        '</div>';
+      UI.refreshIcons();
+    }
 
     function initMap() {
       const container = document.getElementById('agent-map');
       if (!container) return;
 
       if (!window.L) {
-        container.innerHTML =
-          '<div class="map-fallback">' +
-            '<i data-lucide="wifi-off" aria-hidden="true"></i>' +
-            '<strong>Carte indisponible hors ligne</strong>' +
-            '<span>La liste des signalements reste accessible ci-dessous.</span>' +
-          '</div>';
-        window.Ecoville.UI.refreshIcons();
+        renderMapOfflineFallback(container);
         return;
       }
 
@@ -170,9 +229,11 @@
       markersLayer.clearLayers();
 
       const UI = window.Ecoville.UI;
-      items.forEach(function (item) {
-        if (typeof item.latitude !== 'number' || typeof item.longitude !== 'number') return;
-        const status = getStatusInfo(item.statut);
+      const I18n = window.Ecoville.I18n;
+      items.forEach(function (rawItem) {
+        if (typeof rawItem.latitude !== 'number' || typeof rawItem.longitude !== 'number') return;
+        const item = I18n ? I18n.localizeReport(rawItem) : rawItem;
+        const status = getStatusInfo(item.statut, false);
         const color = item.statut === 'traite' ? '#145C43' : (item.statut === 'en_cours' ? '#1B5E8A' : '#E9A23B');
 
         const circle = window.L.circleMarker([item.latitude, item.longitude], {
@@ -187,7 +248,7 @@
           '<strong>#' + UI.escapeHTML(item.id) + '</strong><br>' +
           UI.escapeHTML(item.titre) + '<br>' +
           '<span>' + UI.escapeHTML(status.label) + '</span><br>' +
-          '<a href="details.html?id=' + encodeURIComponent(item.id) + '">Ouvrir le dossier →</a>'
+          '<a href="details.html?id=' + encodeURIComponent(item.id) + '">' + UI.escapeHTML(t('agent.dash.popupOpen')) + '</a>'
         );
         circle.addTo(markersLayer);
       });
@@ -195,17 +256,22 @@
 
     function getFiltered() {
       const all = window.Ecoville.Storage.getAll();
+      const I18n = window.Ecoville.I18n;
       const q = (searchInput.value || '').trim().toLowerCase();
       const cat = catFilter.value;
       const st = statusFilter.value;
       const quart = quartierFilter.value;
 
-      return all.filter(function (item) {
-        if (cat !== 'all' && item.categorie !== cat) return false;
-        if (st !== 'all' && item.statut !== st) return false;
-        if (quart !== 'all' && item.quartier !== quart) return false;
+      return all.filter(function (rawItem) {
+        if (cat !== 'all' && rawItem.categorie !== cat) return false;
+        if (st !== 'all' && rawItem.statut !== st) return false;
+        if (quart !== 'all' && rawItem.quartier !== quart) return false;
         if (q) {
-          const hay = [item.id, item.titre, item.quartier, item.adresse].join(' ').toLowerCase();
+          const loc = I18n ? I18n.localizeReport(rawItem) : rawItem;
+          const dist = I18n ? I18n.getDistrictLabel(rawItem.quartier) : rawItem.quartier;
+          const hay = [
+            rawItem.id, rawItem.titre, loc.titre, rawItem.quartier, dist, rawItem.adresse, loc.adresse
+          ].join(' ').toLowerCase();
           return hay.indexOf(q) !== -1;
         }
         return true;
@@ -225,6 +291,7 @@
 
     function render() {
       const UI = window.Ecoville.UI;
+      const I18n = window.Ecoville.I18n;
       const stats = window.Ecoville.Storage.getStats();
       const filtered = getFiltered();
 
@@ -245,18 +312,19 @@
       const recentEl = document.getElementById('agent-recent-list');
       if (recentEl) {
         const recent = window.Ecoville.Storage.getAll().slice(0, 4);
-        recentEl.innerHTML = recent.map(function (item) {
-          const st = getStatusInfo(item.statut);
+        recentEl.innerHTML = recent.map(function (rawItem) {
+          const item = I18n ? I18n.localizeReport(rawItem) : rawItem;
+          const st = getStatusInfo(item.statut, true);
+          const dist = I18n ? I18n.getDistrictLabel(item.quartier) : item.quartier;
           const photo = UI.resolveAssetPath(item.photo);
-          const shortStatus = item.statut === 'en_cours' ? 'En cours' : st.label;
           return (
             '<a class="agent-recent-item" href="details.html?id=' + encodeURIComponent(item.id) + '">' +
               '<img class="agent-recent-item__thumb" src="' + UI.escapeHTML(photo) + '" alt="" loading="lazy">' +
               '<div class="agent-recent-item__body">' +
-                '<span class="agent-recent-item__id">#' + UI.escapeHTML(item.id) + ' &bull; ' + UI.escapeHTML(item.quartier) + '</span>' +
+                '<span class="agent-recent-item__id">#' + UI.escapeHTML(item.id) + ' &bull; ' + UI.escapeHTML(dist) + '</span>' +
                 '<span class="agent-recent-item__title">' + UI.escapeHTML(item.titre) + '</span>' +
               '</div>' +
-              '<span class="status-pill ' + UI.escapeHTML(st.badgeClass) + '">' + UI.escapeHTML(shortStatus) + '</span>' +
+              '<span class="status-pill ' + UI.escapeHTML(st.badgeClass) + '">' + UI.escapeHTML(st.label) + '</span>' +
             '</a>'
           );
         }).join('');
@@ -268,18 +336,19 @@
       const countEl = document.getElementById('agent-results-count');
 
       countEl.textContent = filtered.length > 1
-        ? filtered.length + ' dossiers'
-        : filtered.length + ' dossier';
+        ? t('agent.dash.countMany', { count: filtered.length })
+        : t('agent.dash.countOne', { count: filtered.length });
 
       if (filtered.length === 0) {
         tbody.innerHTML = '';
         emptyEl.hidden = false;
       } else {
         emptyEl.hidden = true;
-        tbody.innerHTML = filtered.map(function (item) {
+        tbody.innerHTML = filtered.map(function (rawItem) {
+          const item = I18n ? I18n.localizeReport(rawItem) : rawItem;
           const cat = getCategoryInfo(item.categorie);
-          const st = getStatusInfo(item.statut);
-          const shortStatus = item.statut === 'en_cours' ? 'En cours' : st.label;
+          const st = getStatusInfo(item.statut, true);
+          const dist = I18n ? I18n.getDistrictLabel(item.quartier) : item.quartier;
           const photo = UI.resolveAssetPath(item.photo);
 
           return (
@@ -287,10 +356,10 @@
               '<td><img class="agent-table__thumb" src="' + UI.escapeHTML(photo) + '" alt="" loading="lazy"></td>' +
               '<td class="agent-table__id">#' + UI.escapeHTML(item.id) + '</td>' +
               '<td><strong>' + UI.escapeHTML(item.titre) + '</strong><br><span style="font-size:0.78rem; color:var(--color-text-muted);">' + UI.escapeHTML(cat.label) + '</span></td>' +
-              '<td>' + UI.escapeHTML(item.quartier) + '</td>' +
+              '<td>' + UI.escapeHTML(dist) + '</td>' +
               '<td>' + UI.escapeHTML(UI.formatDate(item.dateCreation)) + '</td>' +
-              '<td><span class="status-pill ' + UI.escapeHTML(st.badgeClass) + '">' + UI.escapeHTML(shortStatus) + '</span></td>' +
-              '<td><a class="btn btn-outline btn-sm" href="details.html?id=' + encodeURIComponent(item.id) + '">Traiter <i data-lucide="arrow-right" aria-hidden="true"></i></a></td>' +
+              '<td><span class="status-pill ' + UI.escapeHTML(st.badgeClass) + '">' + UI.escapeHTML(st.label) + '</span></td>' +
+              '<td><a class="btn btn-outline btn-sm" href="details.html?id=' + encodeURIComponent(item.id) + '">' + UI.escapeHTML(t('agent.dash.processBtn')) + ' <i data-lucide="arrow-right" aria-hidden="true"></i></a></td>' +
             '</tr>'
           );
         }).join('');
@@ -300,10 +369,10 @@
       UI.refreshIcons();
     }
 
+    populateFilters(false);
     initMap();
     render();
 
-    // Synchronisation KPI cliquables et onglets rapides
     document.querySelectorAll('[data-kpi-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         statusFilter.value = btn.getAttribute('data-kpi-filter');
@@ -323,6 +392,16 @@
     statusFilter.addEventListener('change', render);
     quartierFilter.addEventListener('change', render);
     document.addEventListener('ecoville:data-updated', render);
+    document.addEventListener('ecoville:lang-changed', function () {
+      const userLabel = document.getElementById('agent-user-name');
+      if (userLabel) userLabel.textContent = t('agent.dash.teamName');
+      populateFilters(true);
+      if (!window.L) {
+        const container = document.getElementById('agent-map');
+        if (container) renderMapOfflineFallback(container);
+      }
+      render();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -334,6 +413,7 @@
 
     window.Ecoville.Storage.init();
     const UI = window.Ecoville.UI;
+    const I18n = window.Ecoville.I18n;
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
     const report = window.Ecoville.Storage.getById(id);
@@ -348,6 +428,8 @@
       return;
     }
 
+    let currentRawReport = report;
+    let lastSavedStatus = '';
     let photoApresDataUrl = report.photoApres || '';
 
     const statusSelect = document.getElementById('agent-statut');
@@ -357,14 +439,37 @@
     const afterImgCurrent = document.getElementById('after-photo-current-img');
     const confirmBanner = document.getElementById('agent-confirm-banner');
 
-    function renderReportHeader(current) {
+    function populateStatusSelect(selectedVal) {
+      if (!statusSelect) return;
+      statusSelect.innerHTML = '';
+      ['en_attente', 'en_cours', 'traite'].forEach(function (stId) {
+        const opt = document.createElement('option');
+        opt.value = stId;
+        opt.textContent = getStatusInfo(stId, false).label;
+        statusSelect.appendChild(opt);
+      });
+      statusSelect.value = selectedVal || 'en_attente';
+    }
+
+    function renderConfirmBanner(statusId) {
+      confirmBanner.hidden = false;
+      confirmBanner.innerHTML =
+        '<i data-lucide="check-circle-2" aria-hidden="true"></i>' +
+        '<div><strong>' + UI.escapeHTML(t('agent.detail.confirmTitle')) + '</strong><br>' +
+        UI.escapeHTML(t('agent.detail.confirmText', { status: getStatusInfo(statusId, false).label })) + '</div>';
+    }
+
+    function renderReportHeader(rawCurrent, keepDraftNote) {
+      currentRawReport = rawCurrent;
+      const current = I18n ? I18n.localizeReport(rawCurrent) : rawCurrent;
       const cat = getCategoryInfo(current.categorie);
-      const st = getStatusInfo(current.statut);
+      const st = getStatusInfo(current.statut, false);
+      const dist = I18n ? I18n.getDistrictLabel(current.quartier) : current.quartier;
 
       document.getElementById('detail-id').textContent = '#' + current.id;
       document.getElementById('detail-title').textContent = current.titre;
       document.getElementById('detail-category').textContent = cat.label;
-      document.getElementById('detail-quartier').textContent = current.quartier;
+      document.getElementById('detail-quartier').textContent = dist;
       document.getElementById('detail-adresse').textContent = current.adresse;
       document.getElementById('detail-date').textContent = UI.formatDate(current.dateCreation);
       document.getElementById('detail-description').textContent = current.description;
@@ -373,8 +478,10 @@
       statusBadge.className = 'status-pill ' + st.badgeClass;
       statusBadge.innerHTML = '<i data-lucide="' + UI.escapeHTML(st.icon) + '" aria-hidden="true"></i>' + UI.escapeHTML(st.label);
 
-      statusSelect.value = current.statut;
-      noteInput.value = current.noteAgent || '';
+      populateStatusSelect(keepDraftNote ? statusSelect.value : current.statut);
+      if (!keepDraftNote) {
+        noteInput.value = current.noteAgent || '';
+      }
 
       if (current.photoApres) {
         afterImgCurrent.src = UI.resolveAssetPath(current.photoApres);
@@ -391,26 +498,29 @@
       UI.refreshIcons();
     }
 
-    renderReportHeader(report);
+    renderReportHeader(report, false);
 
     // Carte Leaflet de localisation
     const mapContainer = document.getElementById('agent-detail-map');
     const point = (typeof report.latitude === 'number' && typeof report.longitude === 'number')
       ? [report.latitude, report.longitude]
       : [34.0209, -6.8416];
+    let detailMarker = null;
 
     if (mapContainer && window.L) {
+      const locInitial = I18n ? I18n.localizeReport(report) : report;
+      const distInitial = I18n ? I18n.getDistrictLabel(report.quartier) : report.quartier;
       const map = window.L.map(mapContainer).setView(point, 15);
       window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
-      window.L.marker(point).addTo(map).bindPopup(UI.escapeHTML(report.quartier + ' — ' + report.adresse)).openPopup();
+      detailMarker = window.L.marker(point).addTo(map).bindPopup(UI.escapeHTML(distInitial + ' — ' + locInitial.adresse)).openPopup();
     } else if (mapContainer) {
       mapContainer.innerHTML =
         '<div class="map-fallback">' +
           '<i data-lucide="map-pin" aria-hidden="true"></i>' +
-          '<span>Coordonnées : ' + point[0].toFixed(4) + ', ' + point[1].toFixed(4) + '</span>' +
+          '<span>' + UI.escapeHTML(t('agent.detail.mapCoords', { lat: point[0].toFixed(4), lng: point[1].toFixed(4) })) + '</span>' +
         '</div>';
     }
 
@@ -445,12 +555,12 @@
 
     function handleAfterFile(file) {
       if (!file || !file.type || file.type.indexOf('image/') !== 0) {
-        errorPhoto.textContent = 'Veuillez sélectionner une image valide.';
+        errorPhoto.textContent = t('agent.detail.errPhotoType');
         return;
       }
       compresserImage(file, function (err, dataUrl) {
         if (err) {
-          errorPhoto.textContent = 'Impossible de lire cette image.';
+          errorPhoto.textContent = t('agent.detail.errPhotoRead');
           return;
         }
         showAfterPreview(dataUrl);
@@ -480,16 +590,14 @@
       });
 
       if (!result.success) {
-        UI.showToast('Impossible d’enregistrer la modification (stockage saturé).', 'warning');
+        UI.showToast(t('agent.detail.toastStorageFull'), 'warning');
         return;
       }
 
-      renderReportHeader(result.report);
-      confirmBanner.hidden = false;
-      confirmBanner.innerHTML =
-        '<i data-lucide="check-circle-2" aria-hidden="true"></i>' +
-        '<div><strong>Dossier mis à jour</strong><br>Le statut « ' + UI.escapeHTML(getStatusInfo(nextStatus).label) + ' » est désormais visible côté citoyen.</div>';
-      UI.showToast('Signalement #' + report.id + ' mis à jour.', 'success');
+      lastSavedStatus = nextStatus;
+      renderReportHeader(result.report, false);
+      renderConfirmBanner(nextStatus);
+      UI.showToast(t('agent.detail.toastUpdated', { id: report.id }), 'success');
       UI.refreshIcons();
     }
 
@@ -500,6 +608,20 @@
 
     document.getElementById('btn-confirm-resolve').addEventListener('click', function () {
       saveUpdate('traite');
+    });
+
+    document.addEventListener('ecoville:lang-changed', function () {
+      const userLabel = document.getElementById('agent-user-name');
+      if (userLabel) userLabel.textContent = t('agent.dash.teamName');
+      renderReportHeader(currentRawReport, true);
+      if (detailMarker) {
+        const loc = I18n ? I18n.localizeReport(currentRawReport) : currentRawReport;
+        const dist = I18n ? I18n.getDistrictLabel(currentRawReport.quartier) : currentRawReport.quartier;
+        detailMarker.setPopupContent(UI.escapeHTML(dist + ' — ' + loc.adresse));
+      }
+      if (lastSavedStatus && !confirmBanner.hidden) {
+        renderConfirmBanner(lastSavedStatus);
+      }
     });
   }
 

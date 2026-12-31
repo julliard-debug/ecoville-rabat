@@ -18,11 +18,16 @@
   let evolutionChart = null;
   let quartiersChart = null;
 
+  function t(key) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key) : key;
+  }
+
   function formatMonthLabel(monthKey) {
     const parts = monthKey.split('-');
     if (parts.length !== 2) return monthKey;
     const date = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
-    return date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+    const locale = window.Ecoville.I18n ? window.Ecoville.I18n.getLocale() : 'fr-FR';
+    return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
   }
 
   function destroyCharts() {
@@ -44,9 +49,11 @@
     if (!container) return;
 
     const UI = window.Ecoville.UI;
+    const I18n = window.Ecoville.I18n;
     const categories = window.Ecoville.CATEGORIES || [];
 
-    container.innerHTML = categories.map(function (cat) {
+    container.innerHTML = categories.map(function (rawCat) {
+      const cat = I18n ? I18n.getCategory(rawCat) : rawCat;
       const count = stats.parCategorie[cat.id] || 0;
       const pct = stats.total > 0 ? Math.round((count / stats.total) * 100) : 0;
       const color = CATEGORY_COLORS[cat.id] || '#145C43';
@@ -65,13 +72,14 @@
 
   function renderCharts(stats, reports) {
     if (!window.Chart) {
+      const UI = window.Ecoville.UI;
       ['chart-categories', 'chart-evolution', 'chart-quartiers'].forEach(function (id) {
         const canvas = document.getElementById(id);
         if (canvas && canvas.parentNode) {
           canvas.parentNode.innerHTML =
             '<div class="map-fallback">' +
-              '<strong>Graphique temporairement indisponible</strong>' +
-              '<span>Vérifiez votre connexion Internet pour charger Chart.js.</span>' +
+              '<strong>' + UI.escapeHTML(t('stats.chartOfflineTitle')) + '</strong>' +
+              '<span>' + UI.escapeHTML(t('stats.chartOfflineText')) + '</span>' +
             '</div>';
         }
       });
@@ -80,10 +88,13 @@
 
     destroyCharts();
 
+    const I18n = window.Ecoville.I18n;
     const categories = window.Ecoville.CATEGORIES || [];
 
     // 1. Répartition par catégorie (Doughnut)
-    const catLabels = categories.map(function (c) { return c.label; });
+    const catLabels = categories.map(function (c) {
+      return I18n ? I18n.getCategory(c).label : c.label;
+    });
     const catValues = categories.map(function (c) { return stats.parCategorie[c.id] || 0; });
     const catColors = categories.map(function (c) { return CATEGORY_COLORS[c.id] || '#145C43'; });
 
@@ -120,7 +131,7 @@
       data: {
         labels: monthLabels,
         datasets: [{
-          label: 'Signalements enregistrés',
+          label: t('stats.evoDataset'),
           data: monthValues,
           borderColor: '#145C43',
           backgroundColor: 'rgba(20, 92, 67, 0.1)',
@@ -156,20 +167,23 @@
     // 3. Signalements par quartier (Bar horizontal)
     const quartierCounts = {};
     reports.forEach(function (r) {
-      const q = r.quartier || 'Autre';
+      const q = r.quartier || t('stats.otherDistrict');
       quartierCounts[q] = (quartierCounts[q] || 0) + 1;
     });
 
     const sortedQuartiers = Object.keys(quartierCounts).sort(function (a, b) {
       return quartierCounts[b] - quartierCounts[a];
     });
+    const quartierLabels = sortedQuartiers.map(function (q) {
+      return I18n ? I18n.getDistrictLabel(q) : q;
+    });
 
     quartiersChart = new window.Chart(document.getElementById('chart-quartiers'), {
       type: 'bar',
       data: {
-        labels: sortedQuartiers,
+        labels: quartierLabels,
         datasets: [{
-          label: 'Signalements',
+          label: t('stats.distDataset'),
           data: sortedQuartiers.map(function (q) { return quartierCounts[q]; }),
           backgroundColor: '#1B5E8A',
           borderRadius: 6,
@@ -211,5 +225,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     refreshDashboard();
     document.addEventListener('ecoville:data-updated', refreshDashboard);
+    document.addEventListener('ecoville:lang-changed', refreshDashboard);
   });
 })();

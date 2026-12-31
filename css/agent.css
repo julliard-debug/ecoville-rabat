@@ -666,6 +666,10 @@
   white-space: nowrap;
 }
 
+.agent-table td:nth-child(5) {
+  white-space: nowrap;
+}
+
 /* --------------------------------------------------------------------------
    3. Page Détails Agent (traitement & photo après nettoyage)
    -------------------------------------------------------------------------- */
@@ -808,5 +812,63 @@
 
   .agent-filter-bar {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Sélecteur de langue sur la page de connexion agent */
+.agent-login-panel {
+  position: relative;
+}
+
+.agent-login-lang {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+}
+
+/* Support RTL (Arabe) pour l'espace agent */
+html[dir="rtl"] .agent-login-lang {
+  right: auto;
+  left: var(--space-5);
+}
+
+html[dir="rtl"] .input-with-icon > svg {
+  left: auto;
+  right: 0.9rem;
+}
+
+html[dir="rtl"] .input-with-icon .form-control {
+  padding-left: 0.9rem;
+  padding-right: 2.55rem;
+}
+
+html[dir="rtl"] .input-with-icon .form-control--password {
+  padding-left: 2.75rem;
+  padding-right: 2.55rem;
+}
+
+html[dir="rtl"] .password-toggle {
+  right: auto;
+  left: 0.5rem;
+}
+
+html[dir="rtl"] .agent-nav__link,
+html[dir="rtl"] .agent-kpi-btn,
+html[dir="rtl"] .agent-table th,
+html[dir="rtl"] .agent-table td {
+  text-align: right;
+}
+
+html[dir="rtl"] .agent-kpi-btn + .agent-kpi-btn::before {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 860px) {
+  .agent-login-lang {
+    position: static;
+    margin-bottom: var(--space-4);
+    display: flex;
+    justify-content: flex-end;
   }
 }

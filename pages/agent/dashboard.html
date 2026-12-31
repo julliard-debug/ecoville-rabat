@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr" data-base-path="../../">
+<html lang="fr" translate="no" class="notranslate" data-base-path="../../">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tableau de bord agent — Ecoville Rabat</title>
   <meta name="description" content="Tableau de bord agent Ecoville Rabat : gestion des signalements, carte interactive et suivi des interventions.">
@@ -10,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -23,42 +24,43 @@
 <body class="agent-body" data-agent-page="dashboard">
   <div class="agent-layout">
     <!-- Barre latérale vert forêt -->
-    <aside class="agent-sidebar" aria-label="Navigation agent">
+    <aside class="agent-sidebar" aria-label="Navigation agent" data-i18n-aria="agent.sidebar.aria">
       <div class="agent-sidebar__brand">
         <img class="agent-sidebar__logo" src="../../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
         <div>
           <span class="agent-sidebar__name">Ecoville Rabat</span>
-          <span class="agent-sidebar__role">Espace agent</span>
+          <span class="agent-sidebar__role" data-i18n="agent.sidebar.role">Espace agent</span>
         </div>
       </div>
 
       <nav class="agent-nav">
         <a class="agent-nav__link is-active" href="dashboard.html">
           <i data-lucide="layout-dashboard" aria-hidden="true"></i>
-          <span>Tableau de bord</span>
+          <span data-i18n="agent.sidebar.dashboard">Tableau de bord</span>
         </a>
         <a class="agent-nav__link" href="#section-liste">
           <i data-lucide="clipboard-list" aria-hidden="true"></i>
-          <span>Signalements</span>
+          <span data-i18n="agent.sidebar.reports">Signalements</span>
         </a>
         <a class="agent-nav__link" href="#section-carte">
           <i data-lucide="map" aria-hidden="true"></i>
-          <span>Carte</span>
+          <span data-i18n="agent.sidebar.map">Carte</span>
         </a>
         <a class="agent-nav__link" href="../statistiques.html">
           <i data-lucide="bar-chart-3" aria-hidden="true"></i>
-          <span>Statistiques</span>
+          <span data-i18n="agent.sidebar.stats">Statistiques</span>
         </a>
       </nav>
 
       <div class="agent-sidebar__footer">
+        <div class="lang-switcher lang-switcher--dark" data-lang-switcher></div>
         <a class="agent-nav__link" href="../../index.html">
           <i data-lucide="external-link" aria-hidden="true"></i>
-          <span>Portail citoyen</span>
+          <span data-i18n="agent.sidebar.portal">Portail citoyen</span>
         </a>
         <button type="button" class="agent-nav__link" data-action="agent-logout">
           <i data-lucide="log-out" aria-hidden="true"></i>
-          <span>Déconnexion</span>
+          <span data-i18n="agent.sidebar.logout">Déconnexion</span>
         </button>
       </div>
     </aside>
@@ -67,24 +69,24 @@
     <main class="agent-main">
       <header class="agent-topbar">
         <div>
-          <h1 class="agent-topbar__title">Tableau de bord agent</h1>
-          <p class="agent-topbar__subtitle">Gérez les signalements reçus et suivez les interventions sur Rabat.</p>
+          <h1 class="agent-topbar__title" data-i18n="agent.dash.title">Tableau de bord agent</h1>
+          <p class="agent-topbar__subtitle" data-i18n="agent.dash.subtitle">Gérez les signalements reçus et suivez les interventions sur Rabat.</p>
         </div>
         <span class="agent-user-pill">
           <i data-lucide="user-check" aria-hidden="true"></i>
-          <span id="agent-user-name">Équipe Propreté Rabat</span>
+          <span id="agent-user-name" data-i18n="agent.dash.teamName">Équipe Propreté Rabat</span>
         </span>
       </header>
 
       <!-- Panneau KPI unifié et cliquable (filtre rapide) -->
-      <section class="agent-kpi-panel" aria-label="Indicateurs opérationnels">
+      <section class="agent-kpi-panel" aria-label="Indicateurs opérationnels" data-i18n-aria="agent.dash.kpiAria">
         <button type="button" class="agent-kpi-btn is-active" data-kpi-filter="all">
           <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
             <i data-lucide="inbox"></i>
           </span>
           <span class="kpi-item__body">
             <span id="agent-kpi-total" class="kpi-item__value">0</span>
-            <span class="kpi-item__label">Total dossiers</span>
+            <span class="kpi-item__label" data-i18n="agent.dash.kpiTotal">Total dossiers</span>
           </span>
         </button>
 
@@ -94,7 +96,7 @@
           </span>
           <span class="kpi-item__body">
             <span id="agent-kpi-attente" class="kpi-item__value">0</span>
-            <span class="kpi-item__label">En attente</span>
+            <span class="kpi-item__label" data-i18n="agent.dash.kpiPending">En attente</span>
           </span>
         </button>
 
@@ -104,7 +106,7 @@
           </span>
           <span class="kpi-item__body">
             <span id="agent-kpi-encours" class="kpi-item__value">0</span>
-            <span class="kpi-item__label">En cours</span>
+            <span class="kpi-item__label" data-i18n="agent.dash.kpiProgress">En cours</span>
           </span>
         </button>
 
@@ -114,7 +116,7 @@
           </span>
           <span class="kpi-item__body">
             <span id="agent-kpi-traites" class="kpi-item__value">0</span>
-            <span class="kpi-item__label">Traités (<strong id="agent-kpi-taux">0 %</strong>)</span>
+            <span class="kpi-item__label"><span data-i18n="agent.dash.kpiResolved">Traités</span> (<strong id="agent-kpi-taux">0 %</strong>)</span>
             <span class="kpi-progress" aria-hidden="true">
               <span class="kpi-progress__fill" id="agent-kpi-taux-bar" style="width: 0%;"></span>
             </span>
@@ -126,19 +128,19 @@
       <section class="agent-overview-grid" id="section-carte">
         <article class="agent-panel-card">
           <div class="agent-panel-card__head">
-            <h2 class="agent-panel-card__title">Signalements récents</h2>
-            <a class="text-link" href="#section-liste">Voir tout <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <h2 class="agent-panel-card__title" data-i18n="agent.dash.recentTitle">Signalements récents</h2>
+            <a class="text-link" href="#section-liste"><span data-i18n="agent.dash.viewAll">Voir tout</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
           </div>
           <div id="agent-recent-list" class="agent-recent-list"></div>
         </article>
 
         <article class="agent-panel-card">
           <div class="agent-panel-card__head">
-            <h2 class="agent-panel-card__title">Carte des signalements</h2>
-            <div class="map-legend" aria-label="Légende de la carte">
-              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--pending"></span>En attente</span>
-              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--progress"></span>En cours</span>
-              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--resolved"></span>Traité</span>
+            <h2 class="agent-panel-card__title" data-i18n="agent.dash.mapTitle">Carte des signalements</h2>
+            <div class="map-legend" aria-label="Légende de la carte" data-i18n-aria="agent.dash.legendAria">
+              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--pending"></span><span data-i18n="agent.dash.kpiPending">En attente</span></span>
+              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--progress"></span><span data-i18n="agent.dash.kpiProgress">En cours</span></span>
+              <span class="map-legend__item"><span class="map-legend__dot map-legend__dot--resolved"></span><span data-i18n="agent.dash.filterStatusResolved">Traité</span></span>
             </div>
           </div>
           <div id="agent-map" class="agent-map" aria-label="Carte des signalements à Rabat"></div>
@@ -149,34 +151,34 @@
       <section class="agent-list-card" id="section-liste" aria-labelledby="list-title">
         <div class="agent-list-card__head">
           <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <h2 id="list-title" class="agent-panel-card__title">Liste des signalements</h2>
+            <h2 id="list-title" class="agent-panel-card__title" data-i18n="agent.dash.listTitle">Liste des signalements</h2>
             <span id="agent-results-count" class="badge badge--green">0 dossier</span>
           </div>
 
-          <div class="status-tabs" role="tablist" aria-label="Filtrer rapidement par statut">
-            <button type="button" class="status-tab is-active" data-status-tab="all" role="tab" aria-selected="true">Tous</button>
-            <button type="button" class="status-tab" data-status-tab="en_attente" role="tab" aria-selected="false">En attente</button>
-            <button type="button" class="status-tab" data-status-tab="en_cours" role="tab" aria-selected="false">En cours</button>
-            <button type="button" class="status-tab" data-status-tab="traite" role="tab" aria-selected="false">Traités</button>
+          <div class="status-tabs" role="tablist" aria-label="Filtrer rapidement par statut" data-i18n-aria="agent.dash.tabsAria">
+            <button type="button" class="status-tab is-active" data-status-tab="all" role="tab" aria-selected="true" data-i18n="agent.dash.tabAll">Tous</button>
+            <button type="button" class="status-tab" data-status-tab="en_attente" role="tab" aria-selected="false" data-i18n="agent.dash.tabPending">En attente</button>
+            <button type="button" class="status-tab" data-status-tab="en_cours" role="tab" aria-selected="false" data-i18n="agent.dash.tabProgress">En cours</button>
+            <button type="button" class="status-tab" data-status-tab="traite" role="tab" aria-selected="false" data-i18n="agent.dash.tabResolved">Traités</button>
           </div>
         </div>
 
         <div class="agent-filter-bar">
           <div class="search-field">
             <i data-lucide="search" aria-hidden="true"></i>
-            <input id="agent-search" type="search" class="form-control" placeholder="Rechercher ID, titre, quartier…" aria-label="Rechercher un dossier">
+            <input id="agent-search" type="search" class="form-control" placeholder="Rechercher ID, titre, quartier…" data-i18n-placeholder="agent.dash.searchPlaceholder" aria-label="Rechercher un dossier" data-i18n-aria="agent.dash.searchAria">
           </div>
-          <select id="agent-filter-statut" class="form-select" aria-label="Filtrer par statut">
-            <option value="all">Tous les statuts</option>
+          <select id="agent-filter-statut" class="form-select" aria-label="Filtrer par statut" data-i18n-aria="agent.dash.filterStatusAria">
+            <option value="all" data-i18n="agent.dash.filterStatusAll">Tous les statuts</option>
             <option value="en_attente">En attente</option>
             <option value="en_cours">En cours</option>
             <option value="traite">Traité</option>
           </select>
-          <select id="agent-filter-categorie" class="form-select" aria-label="Filtrer par catégorie">
-            <option value="all">Toutes les catégories</option>
+          <select id="agent-filter-categorie" class="form-select" aria-label="Filtrer par catégorie" data-i18n-aria="agent.dash.filterCatAria">
+            <option value="all" data-i18n="agent.dash.filterCatAll">Toutes les catégories</option>
           </select>
-          <select id="agent-filter-quartier" class="form-select" aria-label="Filtrer par quartier">
-            <option value="all">Tous les quartiers</option>
+          <select id="agent-filter-quartier" class="form-select" aria-label="Filtrer par quartier" data-i18n-aria="agent.dash.filterDistrictAria">
+            <option value="all" data-i18n="agent.dash.filterDistrictAll">Tous les quartiers</option>
           </select>
         </div>
 
@@ -184,13 +186,13 @@
           <table class="agent-table">
             <thead>
               <tr>
-                <th>Photo</th>
-                <th>Identifiant</th>
-                <th>Signalement</th>
-                <th>Quartier</th>
-                <th>Date</th>
-                <th>Statut</th>
-                <th>Action</th>
+                <th data-i18n="agent.dash.thPhoto">Photo</th>
+                <th data-i18n="agent.dash.thId">Identifiant</th>
+                <th data-i18n="agent.dash.thReport">Signalement</th>
+                <th data-i18n="agent.dash.thDistrict">Quartier</th>
+                <th data-i18n="agent.dash.thDate">Date</th>
+                <th data-i18n="agent.dash.thStatus">Statut</th>
+                <th data-i18n="agent.dash.thAction">Action</th>
               </tr>
             </thead>
             <tbody id="agent-table-body"></tbody>
@@ -198,7 +200,7 @@
         </div>
 
         <div id="agent-empty-state" class="empty-state" style="margin-top: var(--space-4);" hidden>
-          <p>Aucun signalement ne correspond aux filtres sélectionnés.</p>
+          <p data-i18n="agent.dash.empty">Aucun signalement ne correspond aux filtres sélectionnés.</p>
         </div>
       </section>
     </main>
@@ -207,6 +209,8 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="../../data/signalements.js" defer></script>
+  <script src="../../data/i18n.js" defer></script>
+  <script src="../../js/i18n.js" defer></script>
   <script src="../../js/storage.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/agent-auth.js" defer></script>

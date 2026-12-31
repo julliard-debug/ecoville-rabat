@@ -50,7 +50,10 @@
         return { success: true, agent: session };
       }
 
-      return { success: false, error: 'Identifiant ou mot de passe incorrect.' };
+      const errMsg = window.Ecoville.I18n
+        ? window.Ecoville.I18n.t('agent.login.error')
+        : 'Identifiant ou mot de passe incorrect.';
+      return { success: false, error: errMsg };
     },
 
     logout: function () {

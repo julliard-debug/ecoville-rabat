@@ -16,45 +16,75 @@
   let marker = null;
   let selectedPhotoDataUrl = '';
   let selectedPhotoName = '';
+  let hasSelectedCoords = false;
+  let lastSubmittedReport = null;
+
+  function t(key, params) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key, params) : key;
+  }
 
   /**
    * 1. Récupère les catégories et quartiers depuis data/signalements.js
-   *    pour remplir dynamiquement les listes déroulantes <select>.
+   *    pour remplir dynamiquement les listes déroulantes <select> dans la langue active.
    */
-  function remplirListes() {
+  function remplirListes(preserveSelection) {
     const categorieSelect = document.getElementById('categorie');
     const quartierSelect = document.getElementById('quartier');
+    const I18n = window.Ecoville.I18n;
+
+    const prevCat = preserveSelection && categorieSelect ? categorieSelect.value : '';
+    const prevQuart = preserveSelection && quartierSelect ? quartierSelect.value : '';
 
     if (categorieSelect) {
-      (window.Ecoville.CATEGORIES || []).forEach(function (cat) {
+      categorieSelect.innerHTML = '';
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = t('signalement.catPlaceholder');
+      categorieSelect.appendChild(placeholder);
+
+      (window.Ecoville.CATEGORIES || []).forEach(function (rawCat) {
+        const cat = I18n ? I18n.getCategory(rawCat) : rawCat;
         const option = document.createElement('option');
         option.value = cat.id;
         option.textContent = cat.label;
         categorieSelect.appendChild(option);
       });
+
+      if (prevCat) categorieSelect.value = prevCat;
     }
 
     if (quartierSelect) {
+      quartierSelect.innerHTML = '';
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = t('signalement.districtPlaceholder');
+      quartierSelect.appendChild(placeholder);
+
       (window.Ecoville.QUARTIERS_RABAT || []).forEach(function (q) {
         const option = document.createElement('option');
         option.value = q.name;
-        option.textContent = q.name;
+        option.textContent = I18n ? I18n.getDistrictLabel(q.name) : q.name;
         quartierSelect.appendChild(option);
       });
+
+      if (prevQuart) quartierSelect.value = prevQuart;
     }
 
-    // Pré-sélection si l'utilisateur arrive depuis une carte de la page d'accueil
-    // Exemple d'URL : pages/signalement.html?categorie=littoral
-    const params = new URLSearchParams(window.location.search);
-    const catParam = params.get('categorie');
-    if (catParam && categorieSelect) {
-      const exists = Array.prototype.some.call(categorieSelect.options, function (opt) {
-        return opt.value === catParam;
-      });
-      if (exists) {
-        categorieSelect.value = catParam;
-        afficherAutorite(catParam);
+    // Pré-sélection initiale si l'utilisateur arrive depuis une carte de l'accueil
+    if (!preserveSelection) {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('categorie');
+      if (catParam && categorieSelect) {
+        const exists = Array.prototype.some.call(categorieSelect.options, function (opt) {
+          return opt.value === catParam;
+        });
+        if (exists) {
+          categorieSelect.value = catParam;
+          afficherAutorite(catParam);
+        }
       }
+    } else if (categorieSelect && categorieSelect.value) {
+      afficherAutorite(categorieSelect.value);
     }
   }
 
@@ -67,7 +97,8 @@
     if (!box || !textEl) return;
 
     const categories = window.Ecoville.CATEGORIES || [];
-    const found = categories.find(function (c) { return c.id === catId; });
+    const rawFound = categories.find(function (c) { return c.id === catId; });
+    const found = rawFound && window.Ecoville.I18n ? window.Ecoville.I18n.getCategory(rawFound) : rawFound;
 
     if (found && found.autoriteCompetente) {
       textEl.textContent = found.autoriteCompetente;
@@ -89,6 +120,7 @@
 
     const roundedLat = Number(lat).toFixed(5);
     const roundedLng = Number(lng).toFixed(5);
+    hasSelectedCoords = true;
 
     if (latInput) latInput.value = roundedLat;
     if (lngInput) lngInput.value = roundedLng;
@@ -120,6 +152,17 @@
     }
   }
 
+  function afficherFallbackCarte(container) {
+    const UI = window.Ecoville.UI;
+    container.innerHTML =
+      '<div class="map-fallback">' +
+        '<i data-lucide="wifi-off" aria-hidden="true"></i>' +
+        '<strong>' + UI.escapeHTML(t('signalement.mapOfflineTitle')) + '</strong>' +
+        '<span>' + UI.escapeHTML(t('signalement.mapOfflineText')) + '</span>' +
+      '</div>';
+    UI.refreshIcons();
+  }
+
   /**
    * 4. Initialise la carte interactive Leaflet centrée sur Rabat.
    */
@@ -129,13 +172,7 @@
 
     // Cas où Leaflet n'est pas chargé (ex. absence de connexion Internet)
     if (!window.L) {
-      container.innerHTML =
-        '<div class="map-fallback">' +
-          '<i data-lucide="wifi-off" aria-hidden="true"></i>' +
-          '<strong>Carte interactive temporairement indisponible</strong>' +
-          '<span>Choisissez votre quartier ci-dessous : ses coordonnées seront enregistrées automatiquement.</span>' +
-        '</div>';
-      window.Ecoville.UI.refreshIcons();
+      afficherFallbackCarte(container);
       return;
     }
 
@@ -170,7 +207,7 @@
     if (geolocateBtn) {
       geolocateBtn.addEventListener('click', function () {
         if (!navigator.geolocation) {
-          window.Ecoville.UI.showToast('La géolocalisation n’est pas disponible sur ce navigateur.', 'warning');
+          window.Ecoville.UI.showToast(t('signalement.toastGeoUnavailable'), 'warning');
           return;
         }
 
@@ -178,11 +215,11 @@
         navigator.geolocation.getCurrentPosition(
           function (position) {
             placerMarqueur(position.coords.latitude, position.coords.longitude, true);
-            window.Ecoville.UI.showToast('Position récupérée sur la carte.', 'success');
+            window.Ecoville.UI.showToast(t('signalement.toastGeoSuccess'), 'success');
             geolocateBtn.disabled = false;
           },
           function () {
-            window.Ecoville.UI.showToast('Impossible de récupérer votre position. Cliquez directement sur la carte.', 'warning');
+            window.Ecoville.UI.showToast(t('signalement.toastGeoFail'), 'warning');
             geolocateBtn.disabled = false;
           },
           { timeout: 8000 }
@@ -239,7 +276,7 @@
     const previewName = document.getElementById('photo-preview-name');
 
     selectedPhotoDataUrl = dataUrl;
-    selectedPhotoName = fileName || 'photo-signalement.jpg';
+    selectedPhotoName = fileName || t('signalement.defaultPhotoName');
 
     if (previewImg) previewImg.src = dataUrl;
     if (previewName) previewName.textContent = selectedPhotoName;
@@ -266,17 +303,17 @@
   function traiterFichierPhoto(file) {
     if (!file) return;
     if (!file.type || file.type.indexOf('image/') !== 0) {
-      afficherErreur('photo', 'Veuillez sélectionner un fichier image valide (JPG, PNG, WebP…).');
+      afficherErreur('photo', t('signalement.errPhotoType'));
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      afficherErreur('photo', 'L’image dépasse 10 Mo. Veuillez choisir un fichier plus léger.');
+      afficherErreur('photo', t('signalement.errPhotoSize'));
       return;
     }
 
     compresserImage(file, function (err, dataUrl) {
       if (err) {
-        afficherErreur('photo', 'Impossible de lire cette image. Essayez un autre fichier.');
+        afficherErreur('photo', t('signalement.errPhotoRead'));
         return;
       }
       afficherApercuPhoto(dataUrl, file.name);
@@ -366,27 +403,27 @@
     let firstInvalid = null;
 
     if (!categorie) {
-      afficherErreur('categorie', 'Veuillez choisir une catégorie de pollution.');
+      afficherErreur('categorie', t('signalement.errCat'));
       firstInvalid = firstInvalid || document.getElementById('categorie');
     }
 
     if (titre.length < 5) {
-      afficherErreur('titre', 'Veuillez saisir un titre explicite (au moins 5 caractères).');
+      afficherErreur('titre', t('signalement.errTitle'));
       firstInvalid = firstInvalid || document.getElementById('titre');
     }
 
     if (description.length < 15) {
-      afficherErreur('description', 'Veuillez décrire le problème en au moins 15 caractères.');
+      afficherErreur('description', t('signalement.errDesc'));
       firstInvalid = firstInvalid || document.getElementById('description');
     }
 
     if (!quartier) {
-      afficherErreur('quartier', 'Veuillez sélectionner un quartier de Rabat.');
+      afficherErreur('quartier', t('signalement.errDistrict'));
       firstInvalid = firstInvalid || document.getElementById('quartier');
     }
 
     if (adresse.length < 4) {
-      afficherErreur('adresse', 'Veuillez indiquer une adresse ou un repère précis.');
+      afficherErreur('adresse', t('signalement.errAddress'));
       firstInvalid = firstInvalid || document.getElementById('adresse');
     }
 
@@ -401,7 +438,7 @@
     }
 
     if (!latVal || !lngVal) {
-      afficherErreur('coords', 'Veuillez placer un point sur la carte ou choisir un quartier.');
+      afficherErreur('coords', t('signalement.errCoords'));
       firstInvalid = firstInvalid || document.getElementById('quartier');
     }
 
@@ -425,7 +462,8 @@
   /**
    * 9. Affiche l'écran de confirmation avec récapitulatif et identifiant généré.
    */
-  function afficherConfirmation(report) {
+  function afficherConfirmation(report, skipScroll) {
+    lastSubmittedReport = report;
     const formSection = document.getElementById('report-form-section');
     const confirmSection = document.getElementById('confirmation-section');
     const idEl = document.getElementById('confirm-id');
@@ -433,10 +471,14 @@
     const photoEl = document.getElementById('confirm-photo');
     const trackLink = document.getElementById('confirm-track-link');
     const UI = window.Ecoville.UI;
+    const I18n = window.Ecoville.I18n;
 
-    const catObj = (window.Ecoville.CATEGORIES || []).find(function (c) { return c.id === report.categorie; });
+    const rawCat = (window.Ecoville.CATEGORIES || []).find(function (c) { return c.id === report.categorie; });
+    const catObj = rawCat && I18n ? I18n.getCategory(rawCat) : rawCat;
     const catLabel = catObj ? catObj.label : report.categorie;
-    const autorite = catObj && catObj.autoriteCompetente ? catObj.autoriteCompetente : 'Services municipaux de Rabat';
+    const districtLabel = I18n ? I18n.getDistrictLabel(report.quartier) : report.quartier;
+    const pendingLabel = I18n ? I18n.getStatus('en_attente').label : 'En attente';
+    const autorite = catObj && catObj.autoriteCompetente ? catObj.autoriteCompetente : t('signalement.defaultAuthority');
 
     if (idEl) idEl.textContent = report.id;
     if (trackLink) trackLink.href = 'suivi.html?id=' + encodeURIComponent(report.id);
@@ -444,20 +486,22 @@
 
     if (summaryEl) {
       summaryEl.innerHTML =
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Catégorie :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(catLabel) + '</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Titre :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(report.titre) + '</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Quartier :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(report.quartier) + '</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Adresse :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(report.adresse) + '</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Date :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(UI.formatDate(report.dateCreation)) + '</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Statut :</dt><dd class="confirm-summary__val">En attente</dd></div>' +
-        '<div class="confirm-summary__row"><dt class="confirm-summary__key">Organisme :</dt><dd class="confirm-summary__val">' + UI.escapeHTML(autorite) + '</dd></div>';
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumCat')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(catLabel) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumTitle')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(report.titre) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumDistrict')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(districtLabel) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumAddress')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(report.adresse) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumDate')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(UI.formatDate(report.dateCreation)) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumStatus')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(pendingLabel) + '</dd></div>' +
+        '<div class="confirm-summary__row"><dt class="confirm-summary__key">' + UI.escapeHTML(t('signalement.sumAuthority')) + '</dt><dd class="confirm-summary__val">' + UI.escapeHTML(autorite) + '</dd></div>';
     }
 
     if (formSection) formSection.hidden = true;
     if (confirmSection) confirmSection.hidden = false;
 
     UI.refreshIcons();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   /**
@@ -468,6 +512,9 @@
     const coordsText = document.getElementById('coords-text');
     const countEl = document.getElementById('description-count');
 
+    hasSelectedCoords = false;
+    lastSubmittedReport = null;
+
     if (form) form.reset();
     supprimerPhoto();
     effacerToutesErreurs();
@@ -475,7 +522,7 @@
 
     document.getElementById('latitude').value = '';
     document.getElementById('longitude').value = '';
-    if (coordsText) coordsText.textContent = 'Aucun point sélectionné';
+    if (coordsText) coordsText.textContent = t('signalement.noCoords');
     if (countEl) countEl.textContent = '0 / 600';
 
     if (marker && map) {
@@ -493,7 +540,7 @@
 
     const payload = validerFormulaire();
     if (!payload) {
-      window.Ecoville.UI.showToast('Veuillez corriger les champs signalés avant l’envoi.', 'warning');
+      window.Ecoville.UI.showToast(t('signalement.toastFixErrors'), 'warning');
       return;
     }
 
@@ -506,20 +553,17 @@
     const result = window.Ecoville.Storage.create(payload);
 
     if (!result.success) {
-      window.Ecoville.UI.showToast(
-        'L’espace de stockage du navigateur est plein. Essayez sans photo ou supprimez d’anciens dossiers.',
-        'warning'
-      );
+      window.Ecoville.UI.showToast(t('signalement.toastStorageFull'), 'warning');
       return;
     }
 
-    window.Ecoville.UI.showToast('Signalement enregistré (' + result.report.id + ').', 'success');
+    window.Ecoville.UI.showToast(t('signalement.toastCreated', { id: result.report.id }), 'success');
     afficherConfirmation(result.report);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     window.Ecoville.Storage.init();
-    remplirListes();
+    remplirListes(false);
     initialiserCarte();
     initialiserUploadPhoto();
 
@@ -563,12 +607,12 @@
         const value = document.getElementById('confirm-id').textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(value).then(function () {
-            window.Ecoville.UI.showToast('Identifiant ' + value + ' copié.', 'success');
+            window.Ecoville.UI.showToast(t('signalement.toastCopied', { id: value }), 'success');
           }).catch(function () {
-            window.Ecoville.UI.showToast('Copie impossible automatiquement : ' + value, 'info');
+            window.Ecoville.UI.showToast(t('signalement.toastCopyFallback', { id: value }), 'info');
           });
         } else {
-          window.Ecoville.UI.showToast('Identifiant : ' + value, 'info');
+          window.Ecoville.UI.showToast(t('signalement.toastCopyManual', { id: value }), 'info');
         }
       });
     }
@@ -586,5 +630,22 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+
+    // Mise à jour dynamique lors d'un changement de langue (FR / EN / AR)
+    document.addEventListener('ecoville:lang-changed', function () {
+      remplirListes(true);
+      const coordsText = document.getElementById('coords-text');
+      if (coordsText && !hasSelectedCoords) {
+        coordsText.textContent = t('signalement.noCoords');
+      }
+      if (!window.L) {
+        const container = document.getElementById('signalement-map');
+        if (container) afficherFallbackCarte(container);
+      }
+      const confirmSection = document.getElementById('confirmation-section');
+      if (lastSubmittedReport && confirmSection && !confirmSection.hidden) {
+        afficherConfirmation(lastSubmittedReport, true);
+      }
+    });
   });
 })();

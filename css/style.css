@@ -651,21 +651,21 @@ textarea {
   align-items: center;
   justify-content: space-between;
   flex: 1 1 auto;
-  gap: var(--space-5);
-  margin-left: var(--space-4);
+  gap: var(--space-3);
+  margin-left: var(--space-3);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
   margin: 0 auto;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.78rem;
+  padding: 0.48rem 0.68rem;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-muted);
@@ -683,6 +683,69 @@ textarea {
   color: var(--color-primary);
   background-color: var(--color-primary-soft);
   font-weight: 600;
+}
+
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  direction: ltr;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.lang-switcher__btn {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.36rem 0.52rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-switcher__btn:hover {
+  color: var(--color-text);
+}
+
+.lang-switcher__btn.is-active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.lang-switcher--dark {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  align-self: flex-start;
+  margin-bottom: var(--space-2);
+}
+
+.lang-switcher--dark .lang-switcher__btn {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lang-switcher--dark .lang-switcher__btn:hover {
+  color: #FFFFFF;
+}
+
+.lang-switcher--dark .lang-switcher__btn.is-active {
+  background-color: #FFFFFF;
+  color: var(--color-primary);
 }
 
 .nav-cta {
@@ -746,13 +809,31 @@ body.has-hero-header .site-header:not(.is-scrolled) .nav-toggle {
   color: #FFFFFF;
 }
 
+body.has-hero-header .site-header:not(.is-scrolled) .lang-switcher {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+body.has-hero-header .site-header:not(.is-scrolled) .lang-switcher__btn {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.has-hero-header .site-header:not(.is-scrolled) .lang-switcher__btn:hover {
+  color: #FFFFFF;
+}
+
+body.has-hero-header .site-header:not(.is-scrolled) .lang-switcher__btn.is-active {
+  background-color: #FFFFFF;
+  color: var(--color-primary);
+}
+
 /* État flottant en forme de pilule au scroll (Image 3) */
 .site-header.is-scrolled {
   padding: 0.9rem var(--container-padding) 0;
 }
 
 .site-header.is-scrolled .navbar-shell {
-  max-width: 1120px;
+  max-width: 1180px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -2275,6 +2356,16 @@ body.has-hero-header .site-header:not(.is-scrolled) .nav-toggle {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2354645E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 16px 16px;
+}
+
 .form-control::placeholder,
 .form-textarea::placeholder {
   color: #7A8983;
@@ -3412,4 +3503,122 @@ body.has-hero-header .site-header:not(.is-scrolled) .nav-toggle {
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
   font-weight: 600;
+}
+
+/* ==========================================================================
+   SUPPORT RTL (ARABE — html[dir="rtl"])
+   Adapte la lecture de droite à gauche, les courbes décoratives, les icônes
+   directionnelles et les alignements tout en préservant zéro bordure colorée.
+   ========================================================================== */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] .brand__name,
+html[dir="rtl"] .brand__sub,
+html[dir="rtl"] .section-eyebrow,
+html[dir="rtl"] .hero-banner__title {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .nav-menu {
+  margin-left: 0;
+  margin-right: var(--space-3);
+}
+
+html[dir="rtl"] .site-header.is-scrolled .navbar {
+  padding: 0 0.9rem 0 0.65rem;
+}
+
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: var(--space-4);
+}
+
+html[dir="rtl"] .kpi-item + .kpi-item::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .categories-section__corner,
+html[dir="rtl"] .page-hero__corner {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .category-card__content {
+  padding: 1.25rem 1.35rem 1.25rem 0.5rem;
+}
+
+html[dir="rtl"] .category-card__curve {
+  left: auto;
+  right: -1px;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .steps-section__corner {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .steps-section__leaves {
+  right: auto;
+  left: -6px;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .steps-banner__copy {
+  padding-left: 0;
+  border-left: 0;
+  padding-right: var(--space-4);
+  border-right: 1px solid #CFDCD4;
+}
+
+html[dir="rtl"] .search-field svg {
+  left: auto;
+  right: 0.9rem;
+}
+
+html[dir="rtl"] .search-field .form-control {
+  padding-left: 0.9rem;
+  padding-right: 2.5rem;
+}
+
+html[dir="rtl"] .form-select {
+  padding-left: 2.3rem;
+  padding-right: 0.95rem;
+  background-position: left 0.85rem center;
+}
+
+html[dir="rtl"] .side-nav__item,
+html[dir="rtl"] .authority-table th,
+html[dir="rtl"] .authority-table td {
+  text-align: right;
+}
+
+html[dir="rtl"] .toast-container {
+  right: auto;
+  left: var(--space-5);
+}
+
+/* Miroir horizontal des flèches directionnelles en mode Arabe */
+html[dir="rtl"] .step-arrow__circle svg,
+html[dir="rtl"] .before-after__divider svg,
+html[dir="rtl"] .text-link svg[data-lucide="arrow-right"],
+html[dir="rtl"] .text-link svg[data-lucide="arrow-left"],
+html[dir="rtl"] .category-card__action svg,
+html[dir="rtl"] .btn svg[data-lucide="arrow-right"],
+html[dir="rtl"] .btn svg[data-lucide="arrow-left"],
+html[dir="rtl"] .btn svg[data-lucide="arrow-up-right"],
+html[dir="rtl"] .agent-back-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .text-link:hover svg[data-lucide="arrow-right"],
+html[dir="rtl"] .category-card:hover .category-card__action svg {
+  transform: scaleX(-1) translateX(3px);
 }

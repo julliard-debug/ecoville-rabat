@@ -8,8 +8,14 @@
   let activeSection = 'reglementation';
   let lawSearch = '';
 
+  function t(key, params) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key, params) : key;
+  }
+
   function getData() {
-    return window.Ecoville.DROIT_DATA || {};
+    return window.Ecoville.I18n
+      ? window.Ecoville.I18n.getDroitData()
+      : (window.Ecoville.DROIT_DATA || {});
   }
 
   function renderNav() {
@@ -69,31 +75,31 @@
     });
 
     if (filtered.length === 0) {
-      return '<div class="empty-state"><p>Aucun texte juridique ne correspond à « ' + UI.escapeHTML(lawSearch) + ' ».</p></div>';
+      return '<div class="empty-state"><p>' + UI.escapeHTML(t('droit.emptySearch', { query: lawSearch })) + '</p></div>';
     }
 
-    return filtered.map(function (t) {
-      const badgeClass = t.prioritaire ? 'badge--green' : 'badge--blue';
-      const badgeLabel = t.prioritaire ? 'Prioritaire • ' + t.theme : t.theme;
+    return filtered.map(function (tItem) {
+      const badgeClass = tItem.prioritaire ? 'badge--green' : 'badge--blue';
+      const badgeLabel = tItem.prioritaire ? t('droit.priorityBadge', { theme: tItem.theme }) : tItem.theme;
 
       return (
-        '<article class="law-sheet" id="' + UI.escapeHTML(t.id) + '">' +
+        '<article class="law-sheet" id="' + UI.escapeHTML(tItem.id) + '">' +
           '<div class="law-sheet__header">' +
             '<div>' +
-              '<span class="law-card__number">' + UI.escapeHTML(t.numero) + '</span>' +
-              '<h3 class="law-sheet__title">' + UI.escapeHTML(t.titre) + '</h3>' +
+              '<span class="law-card__number">' + UI.escapeHTML(tItem.numero) + '</span>' +
+              '<h3 class="law-sheet__title">' + UI.escapeHTML(tItem.titre) + '</h3>' +
             '</div>' +
             '<span class="badge ' + badgeClass + '">' + UI.escapeHTML(badgeLabel) + '</span>' +
           '</div>' +
           '<dl class="law-sheet__grid">' +
-            '<div class="law-sheet__field"><dt>Objet du texte</dt><dd>' + UI.escapeHTML(t.objet) + '</dd></div>' +
-            '<div class="law-sheet__field"><dt>Explication simplifiée</dt><dd>' + UI.escapeHTML(t.explicationSimplifiee) + '</dd></div>' +
-            '<div class="law-sheet__field"><dt>Références officielles</dt><dd>Texte intégral et articles détaillés consultables au Bulletin Officiel (SGG).</dd></div>' +
+            '<div class="law-sheet__field"><dt>' + UI.escapeHTML(t('droit.fieldObject')) + '</dt><dd>' + UI.escapeHTML(tItem.objet) + '</dd></div>' +
+            '<div class="law-sheet__field"><dt>' + UI.escapeHTML(t('droit.fieldSimple')) + '</dt><dd>' + UI.escapeHTML(tItem.explicationSimplifiee) + '</dd></div>' +
+            '<div class="law-sheet__field"><dt>' + UI.escapeHTML(t('droit.fieldRefs')) + '</dt><dd>' + UI.escapeHTML(t('droit.fieldRefsText')) + '</dd></div>' +
           '</dl>' +
           '<div class="law-sheet__footer">' +
-            '<span>Source officielle : ' + UI.escapeHTML(t.sourceLabel) + '</span>' +
-            '<a class="text-link text-link--blue" href="' + UI.escapeHTML(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              '<span>Consulter la source</span>' +
+            '<span>' + UI.escapeHTML(t('droit.sourceLabel', { source: tItem.sourceLabel })) + '</span>' +
+            '<a class="text-link text-link--blue" href="' + UI.escapeHTML(tItem.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + UI.escapeHTML(t('droit.sourceLink')) + '</span>' +
               '<i data-lucide="external-link" aria-hidden="true"></i>' +
             '</a>' +
           '</div>' +
@@ -110,37 +116,37 @@
 
     if (activeSection === 'principes') {
       container.innerHTML = renderPointsSection(
-        'Principes fondamentaux du droit de l’environnement',
-        'Repères théoriques',
-        'Ces principes structurent l’ensemble des règles applicables à la protection des milieux naturels et à la gestion des déchets.',
+        t('droit.principes.title'),
+        t('droit.principes.badge'),
+        t('droit.principes.intro'),
         data.principes || []
       );
     } else if (activeSection === 'droits') {
       container.innerHTML = renderPointsSection(
-        'Droits des citoyens',
-        'Citoyenneté environnementale',
-        'Le droit à un environnement sain s’accompagne d’outils d’information, de sensibilisation et de participation à la vie locale.',
+        t('droit.droits.title'),
+        t('droit.droits.badge'),
+        t('droit.droits.intro'),
         data.droits || []
       );
     } else if (activeSection === 'obligations') {
       container.innerHTML = renderPointsSection(
-        'Obligations environnementales',
-        'Devoirs collectifs',
-        'Chaque citoyen, commerce ou chantier contribue à la propreté de Rabat en respectant des règles élémentaires de gestion des déchets et des nuisances.',
+        t('droit.obligations.title'),
+        t('droit.obligations.badge'),
+        t('droit.obligations.intro'),
         data.obligations || []
       );
     } else if (activeSection === 'responsabilites') {
       container.innerHTML = renderPointsSection(
-        'Responsabilités en matière de pollution',
-        'Imputabilité',
-        'La réglementation distingue les responsabilités des particuliers, des opérateurs économiques et des collectivités publiques.',
+        t('droit.responsabilites.title'),
+        t('droit.responsabilites.badge'),
+        t('droit.responsabilites.intro'),
         data.responsabilites || []
       );
     } else if (activeSection === 'sanctions') {
       container.innerHTML = renderPointsSection(
-        'Sanctions prévues par la législation marocaine',
-        'Contrôle & répression',
-        'La législation marocaine associe prévention, mesures administratives et sanctions pénales en cas de non-respect des règles environnementales. Les barèmes détaillés sont consultables dans les textes officiels publiés au Bulletin Officiel.',
+        t('droit.sanctions.title'),
+        t('droit.sanctions.badge'),
+        t('droit.sanctions.intro'),
         data.sanctions || []
       );
     } else if (activeSection === 'autorites') {
@@ -157,20 +163,20 @@
       container.innerHTML =
         '<section class="legal-section-card">' +
           '<div>' +
-            '<span class="badge badge--blue" style="margin-bottom: 0.5rem;">Orientation citoyenne</span>' +
-            '<h2 class="legal-section-card__title">À qui signaler selon le type de pollution à Rabat ?</h2>' +
+            '<span class="badge badge--blue" style="margin-bottom: 0.5rem;">' + UI.escapeHTML(t('droit.autorites.badge')) + '</span>' +
+            '<h2 class="legal-section-card__title">' + UI.escapeHTML(t('droit.autorites.title')) + '</h2>' +
           '</div>' +
-          '<p class="detail-block__text">Ce tableau récapitulatif aide les habitants à identifier l’organisme compétent selon la nature du problème constaté.</p>' +
+          '<p class="detail-block__text">' + UI.escapeHTML(t('droit.autorites.intro')) + '</p>' +
           '<div class="table-scroll">' +
             '<table class="authority-table">' +
-              '<thead><tr><th>Type de pollution</th><th>Autorité / organisme</th><th>Rôle principal</th></tr></thead>' +
+              '<thead><tr><th>' + UI.escapeHTML(t('droit.autorites.colPollution')) + '</th><th>' + UI.escapeHTML(t('droit.autorites.colOrganism')) + '</th><th>' + UI.escapeHTML(t('droit.autorites.colMission')) + '</th></tr></thead>' +
               '<tbody>' + rows + '</tbody>' +
             '</table>' +
           '</div>' +
           '<div>' +
             '<a class="btn btn-primary btn-sm" href="signalement.html">' +
               '<i data-lucide="send" aria-hidden="true"></i>' +
-              '<span>Effectuer un signalement</span>' +
+              '<span>' + UI.escapeHTML(t('droit.autorites.cta')) + '</span>' +
             '</a>' +
           '</div>' +
         '</section>';
@@ -180,12 +186,12 @@
         '<section class="legal-section-card">' +
           '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 1rem;">' +
             '<div>' +
-              '<span class="badge badge--blue" style="margin-bottom: 0.5rem;">Législation marocaine</span>' +
-              '<h2 class="legal-section-card__title">Fiches juridiques de référence</h2>' +
+              '<span class="badge badge--blue" style="margin-bottom: 0.5rem;">' + UI.escapeHTML(t('droit.reglementation.badge')) + '</span>' +
+              '<h2 class="legal-section-card__title">' + UI.escapeHTML(t('droit.reglementation.title')) + '</h2>' +
             '</div>' +
             '<div class="search-field" style="min-width: 240px;">' +
               '<i data-lucide="search" aria-hidden="true"></i>' +
-              '<input id="law-search-input" type="search" class="form-control" placeholder="Filtrer (ex. 28-00, eau, littoral)…" value="' + UI.escapeHTML(lawSearch) + '" aria-label="Rechercher un texte juridique">' +
+              '<input id="law-search-input" type="search" class="form-control" placeholder="' + UI.escapeHTML(t('droit.searchPlaceholder')) + '" value="' + UI.escapeHTML(lawSearch) + '" aria-label="' + UI.escapeHTML(t('droit.searchAria')) + '">' +
             '</div>' +
           '</div>' +
           '<div id="law-sheets-list" style="display:flex; flex-direction:column; gap: 1rem;">' +
@@ -253,6 +259,10 @@
     handleHash(window.location.hash);
     window.addEventListener('hashchange', function () {
       handleHash(window.location.hash);
+    });
+    document.addEventListener('ecoville:lang-changed', function () {
+      renderNav();
+      renderContent();
     });
   });
 })();

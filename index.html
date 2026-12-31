@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr" data-base-path="./">
+<html lang="fr" translate="no" class="notranslate" data-base-path="./">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ecoville Rabat — Plateforme numérique citoyenne</title>
   <meta name="description" content="Signalez une pollution, suivez les interventions et découvrez vos droits environnementaux à Rabat. Plateforme citoyenne développée par des étudiants en Master Droit de l’environnement et développement durable.">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-  <!-- Typographies : Manrope (titres) et Inter (textes et données) -->
+  <!-- Typographies : Manrope (titres), Inter (textes) et Cairo (Arabe RTL) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Design system Ecoville Rabat (blanc pur #FFFFFF, zéro bordure colorée) -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -19,7 +20,7 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-page="accueil" class="has-hero-header">
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <a class="skip-link" href="#contenu-principal" data-i18n="common.skipLink">Aller au contenu principal</a>
 
   <!-- 1. Header – Navigation (transparent sur le Hero, pilule flottante au scroll) -->
   <header class="site-header" id="site-header">
@@ -31,16 +32,18 @@
             class="nav-top-btn"
             type="button"
             aria-label="Retour en haut de la page"
+            data-i18n-aria="common.backTop"
             title="Retour en haut"
+            data-i18n-title="common.backTopTitle"
           >
             <i data-lucide="arrow-up" aria-hidden="true"></i>
           </button>
 
-          <a class="brand" href="index.html" aria-label="Ecoville Rabat — Retour à l'accueil">
+          <a class="brand" href="index.html" aria-label="Ecoville Rabat — Retour à l'accueil" data-i18n-aria="common.brandAria">
             <img class="brand__logo" src="assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
             <span class="brand__text">
               <span class="brand__name">Ecoville</span>
-              <span class="brand__sub">Rabat</span>
+              <span class="brand__sub" data-i18n="common.brandSub">Rabat</span>
             </span>
           </a>
         </div>
@@ -52,23 +55,27 @@
           aria-expanded="false"
           aria-controls="nav-menu"
           aria-label="Ouvrir le menu de navigation"
+          data-i18n-aria="common.openMenu"
         >
           <i data-lucide="menu" aria-hidden="true"></i>
         </button>
 
-        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale">
+        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale" data-i18n-aria="common.mainNavAria">
           <ul class="nav-links">
-            <li><a class="nav-link is-active" data-nav-page="accueil" href="index.html">Accueil</a></li>
-            <li><a class="nav-link" data-nav-page="suivi" href="pages/suivi.html">Suivi</a></li>
-            <li><a class="nav-link" data-nav-page="eco-gestes" href="pages/eco-gestes.html">Éco-gestes</a></li>
-            <li><a class="nav-link" data-nav-page="droit" href="pages/droit-environnement.html">Droit</a></li>
-            <li><a class="nav-link" data-nav-page="statistiques" href="pages/statistiques.html">Statistiques</a></li>
-            <li><a class="nav-link" data-nav-page="agent" href="pages/agent/connexion.html">Espace agent</a></li>
+            <li><a class="nav-link is-active" data-nav-page="accueil" href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+            <li><a class="nav-link" data-nav-page="suivi" href="pages/suivi.html" data-i18n="nav.suivi">Suivi</a></li>
+            <li><a class="nav-link" data-nav-page="eco-gestes" href="pages/eco-gestes.html" data-i18n="nav.ecoGestes">Éco-gestes</a></li>
+            <li><a class="nav-link" data-nav-page="droit" href="pages/droit-environnement.html" data-i18n="nav.droit">Droit</a></li>
+            <li><a class="nav-link" data-nav-page="statistiques" href="pages/statistiques.html" data-i18n="nav.statistiques">Statistiques</a></li>
+            <li><a class="nav-link" data-nav-page="agent" href="pages/agent/connexion.html" data-i18n="nav.agent">Espace agent</a></li>
           </ul>
-          <a class="btn btn-primary btn-sm nav-cta" href="pages/signalement.html">
-            <i data-lucide="send" aria-hidden="true"></i>
-            <span>Faire un signalement</span>
-          </a>
+          <div class="nav-actions">
+            <div class="lang-switcher" data-lang-switcher></div>
+            <a class="btn btn-primary btn-sm nav-cta" href="pages/signalement.html">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span data-i18n="nav.cta">Faire un signalement</span>
+            </a>
+          </div>
         </nav>
       </div>
     </div>
@@ -81,6 +88,7 @@
         class="hero-banner__bg"
         src="assets/images/Avenue-Mohamed-V-Rabat.jpg"
         alt="Avenue Mohammed V à Rabat bordée de palmiers et d’espaces verts"
+        data-i18n-alt="home.hero.imgAlt"
         width="1600"
         height="1067"
       >
@@ -88,19 +96,19 @@
 
       <div class="container hero-banner__inner">
         <div class="hero-banner__content">
-          <h1 id="hero-title" class="hero-banner__title">
+          <h1 id="hero-title" class="hero-banner__title" data-i18n-html="home.hero.titleHtml">
             Une ville propre<br>est l’affaire de tous.
           </h1>
-          <p class="hero-banner__subtitle">
+          <p class="hero-banner__subtitle" data-i18n="home.hero.subtitle">
             Signalez les pollutions à Rabat, suivez la prise en charge des déchets et
             découvrez vos éco-gestes ainsi que le droit de l’environnement.
           </p>
           <div class="hero-banner__actions">
             <a class="btn btn-primary btn-pill btn-lg" href="pages/signalement.html">
-              <span>Faire un signalement</span>
+              <span data-i18n="home.hero.ctaPrimary">Faire un signalement</span>
             </a>
             <a class="btn btn-hero-ghost btn-pill btn-lg" href="#interventions">
-              <span>Voir nos actions</span>
+              <span data-i18n="home.hero.ctaSecondary">Voir nos actions</span>
               <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
           </div>
@@ -109,11 +117,11 @@
     </section>
 
     <!-- 3. Statistiques environnementales (panneau unifié, 4 KPI essentiels) -->
-    <section class="kpi-section" id="statistiques" aria-label="Statistiques environnementales">
+    <section class="kpi-section" id="statistiques" aria-label="Statistiques environnementales" data-i18n-aria="home.kpi.aria">
       <div class="container">
         <div class="kpi-topbar">
           <a class="text-link text-link--blue" href="pages/statistiques.html">
-            <span>Tableau de bord</span>
+            <span data-i18n="home.kpi.dashboardLink">Tableau de bord</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -125,7 +133,7 @@
             </span>
             <div class="kpi-item__body">
               <span id="stat-total" class="kpi-item__value">0</span>
-              <span class="kpi-item__label">Signalements reçus</span>
+              <span class="kpi-item__label" data-i18n="home.kpi.totalLabel">Signalements reçus</span>
             </div>
           </article>
 
@@ -135,7 +143,7 @@
             </span>
             <div class="kpi-item__body">
               <span id="stat-traites" class="kpi-item__value">0</span>
-              <span class="kpi-item__label">Signalements traités</span>
+              <span class="kpi-item__label" data-i18n="home.kpi.resolvedLabel">Signalements traités</span>
             </div>
           </article>
 
@@ -145,7 +153,7 @@
             </span>
             <div class="kpi-item__body">
               <span id="stat-attente" class="kpi-item__value">0</span>
-              <span class="kpi-item__label">En attente</span>
+              <span class="kpi-item__label" data-i18n="home.kpi.pendingLabel">En attente</span>
             </div>
           </article>
 
@@ -155,11 +163,12 @@
             </span>
             <div class="kpi-item__body">
               <span id="stat-taux" class="kpi-item__value">0 %</span>
-              <span class="kpi-item__label">Taux de résolution</span>
+              <span class="kpi-item__label" data-i18n="home.kpi.rateLabel">Taux de résolution</span>
               <div
                 class="kpi-progress"
                 role="progressbar"
                 aria-label="Taux de résolution des signalements"
+                data-i18n-aria="home.kpi.rateAria"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
@@ -223,10 +232,10 @@
         <div class="section-header categories-header">
           <span class="section-pill">
             <i data-lucide="leaf" aria-hidden="true"></i>
-            <span>Signaler un problème</span>
+            <span data-i18n="home.cat.pill">Signaler un problème</span>
           </span>
-          <h2 id="categories-title" class="section-title">Que souhaitez-vous signaler ?</h2>
-          <p class="section-subtitle">
+          <h2 id="categories-title" class="section-title" data-i18n="home.cat.title">Que souhaitez-vous signaler ?</h2>
+          <p class="section-subtitle" data-i18n="home.cat.subtitle">
             Sélectionnez la catégorie correspondant à votre constat pour accéder directement
             au formulaire adapté.
           </p>
@@ -235,12 +244,12 @@
 
         <!-- 6 cartes split avec photo courbée générées par js/main.js -->
         <div id="categories-grid" class="grid-3">
-          <div class="card">Chargement des catégories…</div>
+          <div class="card" data-i18n="home.cat.loading">Chargement des catégories…</div>
         </div>
 
         <div class="categories-footer">
           <a class="text-link" href="pages/suivi.html">
-            <span>Consulter tous les signalements</span>
+            <span data-i18n="home.cat.allLink">Consulter tous les signalements</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -286,10 +295,10 @@
         <div class="section-header section-header--center steps-header">
           <span class="section-pill">
             <i data-lucide="leaf" aria-hidden="true"></i>
-            <span>Processus transparent</span>
+            <span data-i18n="home.steps.pill">Processus transparent</span>
           </span>
-          <h2 id="steps-title" class="section-title">Comment ça marche ?</h2>
-          <p class="section-subtitle">
+          <h2 id="steps-title" class="section-title" data-i18n="home.steps.title">Comment ça marche ?</h2>
+          <p class="section-subtitle" data-i18n="home.steps.subtitle">
             Quatre étapes simples pour transformer un constat citoyen en intervention vérifiée.
           </p>
           <span class="section-accent-bar section-accent-bar--center" aria-hidden="true"></span>
@@ -300,9 +309,9 @@
           <li class="step-card">
             <div class="step-card__title-row">
               <span class="step-card__badge" aria-hidden="true">1</span>
-              <h3 class="step-card__title">Le citoyen signale un problème</h3>
+              <h3 class="step-card__title" data-i18n="home.steps.s1.title">Le citoyen signale un problème</h3>
             </div>
-            <p class="step-card__desc">
+            <p class="step-card__desc" data-i18n="home.steps.s1.desc">
               Vous constatez une pollution ? Signalez-la facilement sur la plateforme.
             </p>
             <div class="step-card__visual step-visual--phone" aria-hidden="true">
@@ -310,7 +319,7 @@
               <div class="step-phone-mock">
                 <img class="step-phone-mock__logo" src="assets/icons/logo-ecoville.svg" alt="" width="24" height="24">
                 <span class="step-phone-mock__name">Ecoville<br>Rabat</span>
-                <span class="step-phone-mock__btn">Signaler</span>
+                <span class="step-phone-mock__btn" data-i18n="home.steps.s1.mockBtn">Signaler</span>
               </div>
             </div>
           </li>
@@ -325,15 +334,15 @@
           <li class="step-card">
             <div class="step-card__title-row">
               <span class="step-card__badge" aria-hidden="true">2</span>
-              <h3 class="step-card__title">Vous décrivez, ajoutez une photo</h3>
+              <h3 class="step-card__title" data-i18n="home.steps.s2.title">Vous décrivez, ajoutez une photo</h3>
             </div>
-            <p class="step-card__desc">
+            <p class="step-card__desc" data-i18n="home.steps.s2.desc">
               Précisez la nature du problème, joignez une photo et indiquez sa localisation.
             </p>
             <div class="step-card__visual step-upload-mock" aria-hidden="true">
               <div class="step-upload-tile">
                 <i data-lucide="camera"></i>
-                <span>Ajouter une photo</span>
+                <span data-i18n="home.steps.s2.mockUpload">Ajouter une photo</span>
               </div>
               <div class="step-map-tile">
                 <svg viewBox="0 0 120 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -362,14 +371,14 @@
           <li class="step-card">
             <div class="step-card__title-row">
               <span class="step-card__badge" aria-hidden="true">3</span>
-              <h3 class="step-card__title">L’agent prend en charge le dossier</h3>
+              <h3 class="step-card__title" data-i18n="home.steps.s3.title">L’agent prend en charge le dossier</h3>
             </div>
-            <p class="step-card__desc">
+            <p class="step-card__desc" data-i18n="home.steps.s3.desc">
               Les équipes consultent votre signalement et planifient l’intervention.
             </p>
             <div class="step-card__visual step-visual--photo" aria-hidden="true">
               <img class="step-visual__img step-visual__img--agent" src="assets/images/entretien-espaces-verts.jpeg" alt="" loading="lazy">
-              <span class="step-visual__pill">Agent Ecoville</span>
+              <span class="step-visual__pill" data-i18n="home.steps.s3.mockBadge">Agent Ecoville</span>
             </div>
           </li>
 
@@ -383,9 +392,9 @@
           <li class="step-card">
             <div class="step-card__title-row">
               <span class="step-card__badge" aria-hidden="true">4</span>
-              <h3 class="step-card__title">La résolution est confirmée</h3>
+              <h3 class="step-card__title" data-i18n="home.steps.s4.title">La résolution est confirmée</h3>
             </div>
-            <p class="step-card__desc">
+            <p class="step-card__desc" data-i18n="home.steps.s4.desc">
               Une photo après nettoyage est ajoutée et votre signalement est marqué comme traité.
             </p>
             <div class="step-card__visual step-visual--photo" aria-hidden="true">
@@ -404,12 +413,12 @@
               <i data-lucide="globe"></i>
             </span>
             <div class="steps-banner__copy">
-              <strong class="steps-banner__title">Ensemble, pour une ville plus propre</strong>
-              <span class="steps-banner__subtitle">Votre engagement fait la différence pour Rabat et pour l’environnement.</span>
+              <strong class="steps-banner__title" data-i18n="home.steps.bannerTitle">Ensemble, pour une ville plus propre</strong>
+              <span class="steps-banner__subtitle" data-i18n="home.steps.bannerSubtitle">Votre engagement fait la différence pour Rabat et pour l’environnement.</span>
             </div>
           </div>
           <a class="btn btn-primary btn-pill" href="pages/signalement.html">
-            <span>Faire un signalement</span>
+            <span data-i18n="home.steps.bannerCta">Faire un signalement</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -423,24 +432,24 @@
           <div>
             <span class="section-pill">
               <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span>Suivi concret</span>
+              <span data-i18n="home.interventions.pill">Suivi concret</span>
             </span>
-            <h2 id="interventions-title" class="section-title">Nos dernières interventions</h2>
-            <p class="section-subtitle">
+            <h2 id="interventions-title" class="section-title" data-i18n="home.interventions.title">Nos dernières interventions</h2>
+            <p class="section-subtitle" data-i18n="home.interventions.subtitle">
               Exemples de signalements traités avec comparaison avant et après nettoyage
               dans différents quartiers de Rabat.
             </p>
             <span class="section-accent-bar" aria-hidden="true"></span>
           </div>
           <a class="text-link text-link--blue" href="pages/suivi.html">
-            <span>Voir tout le suivi</span>
+            <span data-i18n="home.interventions.viewAll">Voir tout le suivi</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
 
         <!-- Cartes Avant / Après générées dynamiquement par js/main.js -->
         <div id="interventions-grid" class="grid-3">
-          <div class="card">Chargement des interventions…</div>
+          <div class="card" data-i18n="home.interventions.loading">Chargement des interventions…</div>
         </div>
       </div>
     </section>
@@ -452,17 +461,17 @@
           <div>
             <span class="section-pill">
               <i data-lucide="leaf" aria-hidden="true"></i>
-              <span>Sensibilisation</span>
+              <span data-i18n="home.eco.pill">Sensibilisation</span>
             </span>
-            <h2 id="eco-title" class="section-title">Adoptons les bons éco-gestes</h2>
-            <p class="section-subtitle">
+            <h2 id="eco-title" class="section-title" data-i18n="home.eco.title">Adoptons les bons éco-gestes</h2>
+            <p class="section-subtitle" data-i18n="home.eco.subtitle">
               Des actions concrètes et accessibles pour réduire durablement notre impact dans la
               ville de Rabat.
             </p>
             <span class="section-accent-bar" aria-hidden="true"></span>
           </div>
           <a class="text-link" href="pages/eco-gestes.html">
-            <span>Tous les éco-gestes</span>
+            <span data-i18n="home.eco.viewAll">Tous les éco-gestes</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -481,13 +490,13 @@
               </span>
             </div>
             <div class="eco-card__body">
-              <h3 class="eco-card__title">Tri sélectif</h3>
-              <p class="eco-card__desc">
+              <h3 class="eco-card__title" data-i18n="home.eco.c1.title">Tri sélectif</h3>
+              <p class="eco-card__desc" data-i18n="home.eco.c1.desc">
                 Séparez les déchets organiques, le papier, le carton et les emballages propres avant
                 de les déposer dans les bacs adaptés.
               </p>
               <a class="text-link" href="pages/eco-gestes.html#tri-selectif">
-                <span>En savoir plus</span>
+                <span data-i18n="home.eco.learnMore">En savoir plus</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -506,13 +515,13 @@
               </span>
             </div>
             <div class="eco-card__body">
-              <h3 class="eco-card__title">Recyclage</h3>
-              <p class="eco-card__desc">
+              <h3 class="eco-card__title" data-i18n="home.eco.c2.title">Recyclage</h3>
+              <p class="eco-card__desc" data-i18n="home.eco.c2.desc">
                 Orientez verre, métaux et cartons vers les points de collecte afin de donner une
                 seconde vie aux matières premières.
               </p>
               <a class="text-link" href="pages/eco-gestes.html#recyclage">
-                <span>En savoir plus</span>
+                <span data-i18n="home.eco.learnMore">En savoir plus</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -531,13 +540,13 @@
               </span>
             </div>
             <div class="eco-card__body">
-              <h3 class="eco-card__title">Économie d’eau</h3>
-              <p class="eco-card__desc">
+              <h3 class="eco-card__title" data-i18n="home.eco.c3.title">Économie d’eau</h3>
+              <p class="eco-card__desc" data-i18n="home.eco.c3.desc">
                 Limitez la consommation inutile, arrosez en soirée et signalez rapidement toute
                 fuite constatée sur la voie publique.
               </p>
               <a class="text-link text-link--blue" href="pages/eco-gestes.html#economie-eau">
-                <span>En savoir plus</span>
+                <span data-i18n="home.eco.learnMore">En savoir plus</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -556,14 +565,14 @@
               </span>
             </div>
             <div class="eco-card__body">
-              <h3 class="eco-card__title">Réduction des déchets plastiques</h3>
-              <p class="eco-card__desc">
+              <h3 class="eco-card__title" data-i18n="home.eco.c4.title">Réduction des déchets plastiques</h3>
+              <p class="eco-card__desc" data-i18n="home.eco.c4.desc">
                 Privilégiez les sacs réutilisables et les gourdes, en particulier lors des sorties
                 sur les plages de Rabat et le long des berges du Bouregreg où le plastique atteint
                 rapidement l’océan.
               </p>
               <a class="text-link text-link--blue" href="pages/eco-gestes.html#reduction-dechets">
-                <span>En savoir plus</span>
+                <span data-i18n="home.eco.learnMore">En savoir plus</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -582,13 +591,13 @@
               </span>
             </div>
             <div class="eco-card__body">
-              <h3 class="eco-card__title">Protection des espaces verts</h3>
-              <p class="eco-card__desc">
+              <h3 class="eco-card__title" data-i18n="home.eco.c5.title">Protection des espaces verts</h3>
+              <p class="eco-card__desc" data-i18n="home.eco.c5.desc">
                 Préservez les parcs, jardins et arbres urbains en utilisant les corbeilles prévues,
                 en évitant tout piétinement inutile et en bannissant le brûlage de végétaux à l’air libre.
               </p>
               <a class="text-link" href="pages/eco-gestes.html#espaces-verts">
-                <span>En savoir plus</span>
+                <span data-i18n="home.eco.learnMore">En savoir plus</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -604,17 +613,17 @@
           <div>
             <span class="section-pill section-pill--blue">
               <i data-lucide="scale" aria-hidden="true"></i>
-              <span>Cadre juridique marocain</span>
+              <span data-i18n="home.legal.pill">Cadre juridique marocain</span>
             </span>
-            <h2 id="legal-title" class="section-title">Connaissez-vous vos droits environnementaux ?</h2>
-            <p class="section-subtitle">
+            <h2 id="legal-title" class="section-title" data-i18n="home.legal.title">Connaissez-vous vos droits environnementaux ?</h2>
+            <p class="section-subtitle" data-i18n="home.legal.subtitle">
               Une synthèse accessible des principes, obligations et textes de référence pour
               comprendre les enjeux juridiques liés à la propreté urbaine.
             </p>
             <span class="section-accent-bar section-accent-bar--blue" aria-hidden="true"></span>
           </div>
           <a class="text-link text-link--blue" href="pages/droit-environnement.html">
-            <span>Explorer la rubrique juridique</span>
+            <span data-i18n="home.legal.viewAll">Explorer la rubrique juridique</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -624,8 +633,8 @@
             <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
               <i data-lucide="shield-check"></i>
             </span>
-            <h3 class="right-card__title">Droit à un environnement sain</h3>
-            <p class="right-card__desc">
+            <h3 class="right-card__title" data-i18n="home.legal.r1.title">Droit à un environnement sain</h3>
+            <p class="right-card__desc" data-i18n="home.legal.r1.desc">
               Chaque citoyen aspire à vivre dans un cadre préservé et à être informé sur les
               atteintes affectant son milieu.
             </p>
@@ -635,8 +644,8 @@
             <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
               <i data-lucide="clipboard-check"></i>
             </span>
-            <h3 class="right-card__title">Obligations relatives aux déchets</h3>
-            <p class="right-card__desc">
+            <h3 class="right-card__title" data-i18n="home.legal.r2.title">Obligations relatives aux déchets</h3>
+            <p class="right-card__desc" data-i18n="home.legal.r2.desc">
               Les producteurs et détenteurs de déchets doivent respecter les modalités de dépôt,
               de collecte et d’élimination autorisées.
             </p>
@@ -646,8 +655,8 @@
             <span class="icon-box icon-box--circle icon-box--blue" aria-hidden="true">
               <i data-lucide="scale"></i>
             </span>
-            <h3 class="right-card__title">Responsabilités en cas de pollution</h3>
-            <p class="right-card__desc">
+            <h3 class="right-card__title" data-i18n="home.legal.r3.title">Responsabilités en cas de pollution</h3>
+            <p class="right-card__desc" data-i18n="home.legal.r3.desc">
               Les atteintes aux sols, à l’eau, à l’air ou au littoral engagent des obligations de
               prévention et de remise en état selon la loi.
             </p>
@@ -657,8 +666,8 @@
             <span class="icon-box icon-box--circle icon-box--amber" aria-hidden="true">
               <i data-lucide="gavel"></i>
             </span>
-            <h3 class="right-card__title">Sanctions prévues par la loi</h3>
-            <p class="right-card__desc">
+            <h3 class="right-card__title" data-i18n="home.legal.r4.title">Sanctions prévues par la loi</h3>
+            <p class="right-card__desc" data-i18n="home.legal.r4.desc">
               Des sanctions administratives et pénales existent : les barèmes exacts sont à
               vérifier dans les textes officiels.
             </p>
@@ -673,19 +682,19 @@
                   <i data-lucide="book-open"></i>
                 </span>
                 <div>
-                  <span class="law-card__number">Loi marocaine</span>
-                  <h3 class="law-card__title">Loi n° 28-00</h3>
+                  <span class="law-card__number" data-i18n="home.legal.lawLabel">Loi marocaine</span>
+                  <h3 class="law-card__title" data-i18n="home.legal.law28.title">Loi n° 28-00</h3>
                 </div>
               </div>
-              <span class="badge badge--blue">Gestion des déchets</span>
+              <span class="badge badge--blue" data-i18n="home.legal.law28.badge">Gestion des déchets</span>
             </div>
-            <p class="law-card__desc">
+            <p class="law-card__desc" data-i18n="home.legal.law28.desc">
               Relative à la gestion des déchets et à leur élimination. Elle encadre la prévention
               de la production de déchets, leur collecte, leur transport, leur traitement et leur
               valorisation afin de protéger la santé publique et l’environnement.
             </p>
             <a class="text-link text-link--blue" href="pages/droit-environnement.html#loi-28-00">
-              <span>Consulter la fiche juridique</span>
+              <span data-i18n="home.legal.readSheet">Consulter la fiche juridique</span>
               <i data-lucide="arrow-right" aria-hidden="true"></i>
             </a>
           </article>
@@ -697,19 +706,19 @@
                   <i data-lucide="book-open"></i>
                 </span>
                 <div>
-                  <span class="law-card__number">Loi marocaine</span>
-                  <h3 class="law-card__title">Loi n° 11-03</h3>
+                  <span class="law-card__number" data-i18n="home.legal.lawLabel">Loi marocaine</span>
+                  <h3 class="law-card__title" data-i18n="home.legal.law11.title">Loi n° 11-03</h3>
                 </div>
               </div>
-              <span class="badge badge--blue">Protection générale</span>
+              <span class="badge badge--blue" data-i18n="home.legal.law11.badge">Protection générale</span>
             </div>
-            <p class="law-card__desc">
+            <p class="law-card__desc" data-i18n="home.legal.law11.desc">
               Relative à la protection et à la mise en valeur de l’environnement. Elle définit les
               règles générales de préservation des milieux naturels (sols, ressources en eau, air,
               littoral) et de lutte contre les pollutions et nuisances.
             </p>
             <a class="text-link text-link--blue" href="pages/droit-environnement.html#loi-11-03">
-              <span>Consulter la fiche juridique</span>
+              <span data-i18n="home.legal.readSheet">Consulter la fiche juridique</span>
               <i data-lucide="arrow-right" aria-hidden="true"></i>
             </a>
           </article>
@@ -735,21 +744,21 @@
             <div class="cta-card__content">
               <span class="cta-card__pill">
                 <i data-lucide="sparkles" aria-hidden="true"></i>
-                <span>Engagement citoyen &bull; Rabat</span>
+                <span data-i18n="home.cta.pill">Engagement citoyen • Rabat</span>
               </span>
-              <h2 id="cta-title" class="cta-card__title">Le changement commence près de chez vous</h2>
-              <p class="cta-card__text">
+              <h2 id="cta-title" class="cta-card__title" data-i18n="home.cta.title">Le changement commence près de chez vous</h2>
+              <p class="cta-card__text" data-i18n="home.cta.text">
                 Chaque signalement documenté et chaque geste quotidien contribuent à un cadre de
                 vie plus sain pour l’ensemble des habitants de Rabat.
               </p>
             </div>
             <div class="cta-card__actions">
               <a class="btn btn-accent btn-pill btn-lg" href="pages/signalement.html">
-                <span>Participer à l’initiative</span>
+                <span data-i18n="home.cta.primary">Participer à l’initiative</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
               </a>
               <a class="btn btn-hero-ghost btn-pill btn-lg" href="pages/eco-gestes.html">
-                <span>Découvrir les éco-gestes</span>
+                <span data-i18n="home.cta.secondary">Découvrir les éco-gestes</span>
               </a>
             </div>
           </div>
@@ -767,39 +776,39 @@
             <img class="brand__logo" src="assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
             <span class="brand__text">
               <span class="brand__name">Ecoville</span>
-              <span class="brand__sub">Rabat</span>
+              <span class="brand__sub" data-i18n="common.brandSub">Rabat</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
+          <p class="footer-brand__desc" data-i18n="footer.desc">
             Plateforme numérique citoyenne de sensibilisation et de signalement des pollutions à
             Rabat, développée en Master Droit de l’environnement et développement durable.
           </p>
         </div>
 
         <div>
-          <h2 class="footer-heading">Navigation</h2>
+          <h2 class="footer-heading" data-i18n="footer.navTitle">Navigation</h2>
           <ul class="footer-links">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="pages/signalement.html">Faire un signalement</a></li>
-            <li><a href="pages/suivi.html">Suivi des signalements</a></li>
-            <li><a href="pages/eco-gestes.html">Éco-gestes</a></li>
-            <li><a href="pages/statistiques.html">Tableau de bord</a></li>
-            <li><a href="pages/agent/connexion.html">Espace agent</a></li>
+            <li><a href="index.html" data-i18n="footer.linkHome">Accueil</a></li>
+            <li><a href="pages/signalement.html" data-i18n="footer.linkReport">Faire un signalement</a></li>
+            <li><a href="pages/suivi.html" data-i18n="footer.linkTrack">Suivi des signalements</a></li>
+            <li><a href="pages/eco-gestes.html" data-i18n="footer.linkEco">Éco-gestes</a></li>
+            <li><a href="pages/statistiques.html" data-i18n="footer.linkStats">Tableau de bord</a></li>
+            <li><a href="pages/agent/connexion.html" data-i18n="footer.linkAgent">Espace agent</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer-heading">Rubriques juridiques</h2>
+          <h2 class="footer-heading" data-i18n="footer.legalTitle">Rubriques juridiques</h2>
           <ul class="footer-links">
-            <li><a href="pages/droit-environnement.html">Droit de l’environnement</a></li>
-            <li><a href="pages/droit-environnement.html#loi-28-00">Loi n° 28-00 (Déchets)</a></li>
-            <li><a href="pages/droit-environnement.html#loi-11-03">Loi n° 11-03 (Protection)</a></li>
-            <li><a href="pages/droit-environnement.html#mentions-legales">Mentions légales</a></li>
+            <li><a href="pages/droit-environnement.html" data-i18n="footer.linkLaw">Droit de l’environnement</a></li>
+            <li><a href="pages/droit-environnement.html#loi-28-00" data-i18n="footer.linkLaw28">Loi n° 28-00 (Déchets)</a></li>
+            <li><a href="pages/droit-environnement.html#loi-11-03" data-i18n="footer.linkLaw11">Loi n° 11-03 (Protection)</a></li>
+            <li><a href="pages/droit-environnement.html#mentions-legales" data-i18n="footer.linkMentions">Mentions légales</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer-heading">Contact</h2>
+          <h2 class="footer-heading" data-i18n="footer.contactTitle">Contact</h2>
           <ul class="footer-contact">
             <li class="footer-contact__item">
               <i data-lucide="mail" aria-hidden="true"></i>
@@ -807,22 +816,24 @@
             </li>
             <li class="footer-contact__item">
               <i data-lucide="map-pin" aria-hidden="true"></i>
-              <span>Rabat, Royaume du Maroc</span>
+              <span data-i18n="footer.location">Rabat, Royaume du Maroc</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
-        <span>Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
+        <span data-i18n="footer.copyright">&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
+        <span data-i18n="footer.bottomMeta">Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts (ordre : icônes, données, stockage, navigation, page d'accueil) -->
+  <!-- Scripts (ordre : icônes, données, i18n, stockage, navigation, page d'accueil) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="data/signalements.js" defer></script>
+  <script src="data/i18n.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>

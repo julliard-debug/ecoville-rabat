@@ -16,10 +16,15 @@
     autres: 'green'
   };
 
+  function t(key, params) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key, params) : key;
+  }
+
   function getCategoryLabel(catId) {
     const categories = window.Ecoville.CATEGORIES || [];
     const found = categories.find(function (c) { return c.id === catId; });
-    return found ? found.label : catId;
+    if (!found) return catId;
+    return window.Ecoville.I18n ? window.Ecoville.I18n.getCategory(found).label : found.label;
   }
 
   function updateHomeStats(stats) {
@@ -44,8 +49,10 @@
 
     const categories = window.Ecoville.CATEGORIES || [];
     const UI = window.Ecoville.UI;
+    const I18n = window.Ecoville.I18n;
 
-    container.innerHTML = categories.map(function (cat) {
+    container.innerHTML = categories.map(function (rawCat) {
+      const cat = I18n ? I18n.getCategory(rawCat) : rawCat;
       const tone = CATEGORY_TONES[cat.id] || 'green';
       const safeId = encodeURIComponent(cat.id);
       const imageSrc = UI.resolveAssetPath(cat.cardImage || cat.defaultImage);
@@ -60,7 +67,7 @@
             '<h3 class="category-card__title">' + UI.escapeHTML(cat.label) + '</h3>' +
             '<p class="category-card__desc">' + UI.escapeHTML(shortDesc) + '</p>' +
             '<span class="category-card__action">' +
-              'Signaler' +
+              UI.escapeHTML(t('home.cat.action')) +
               '<i data-lucide="arrow-right" aria-hidden="true"></i>' +
             '</span>' +
           '</div>' +
@@ -81,6 +88,7 @@
     if (!container) return;
 
     const UI = window.Ecoville.UI;
+    const I18n = window.Ecoville.I18n;
     const treated = reports
       .filter(function (item) { return item.statut === 'traite'; })
       .sort(function (a, b) {
@@ -91,43 +99,47 @@
     if (treated.length === 0) {
       container.innerHTML =
         '<article class="card">' +
-          '<p>Aucune intervention traitée pour le moment. Vous pouvez mettre à jour un dossier depuis l’espace agent.</p>' +
+          '<p>' + UI.escapeHTML(t('home.interventions.empty')) + '</p>' +
         '</article>';
       return;
     }
 
-    container.innerHTML = treated.map(function (item) {
+    const resolvedLabel = I18n ? I18n.getStatus('traite').label : 'Traité';
+
+    container.innerHTML = treated.map(function (rawItem) {
+      const item = I18n ? I18n.localizeReport(rawItem) : rawItem;
       const photoAvant = UI.resolveAssetPath(item.photo);
       const photoApres = UI.resolveAssetPath(item.photoApres || item.photo);
       const catLabel = getCategoryLabel(item.categorie);
+      const districtLabel = I18n ? I18n.getDistrictLabel(item.quartier) : item.quartier;
       const dateStr = UI.formatDate(item.dateMiseAJour || item.dateCreation);
       const safeId = encodeURIComponent(item.id);
-      const note = item.noteAgent || 'Intervention clôturée et vérifiée par les équipes.';
+      const note = item.noteAgent || t('home.interventions.defaultNote');
 
       return (
         '<article class="intervention-card">' +
           '<div class="before-after">' +
             '<div class="before-after__panel">' +
-              '<img class="before-after__img" src="' + UI.escapeHTML(photoAvant) + '" alt="État avant intervention : ' + UI.escapeHTML(item.titre) + '" loading="lazy">' +
-              '<span class="before-after__tag">Avant</span>' +
+              '<img class="before-after__img" src="' + UI.escapeHTML(photoAvant) + '" alt="' + UI.escapeHTML(t('home.interventions.beforeAlt', { title: item.titre })) + '" loading="lazy">' +
+              '<span class="before-after__tag">' + UI.escapeHTML(t('home.interventions.before')) + '</span>' +
             '</div>' +
             '<span class="before-after__divider" aria-hidden="true">' +
               '<i data-lucide="arrow-right"></i>' +
             '</span>' +
             '<div class="before-after__panel">' +
-              '<img class="before-after__img" src="' + UI.escapeHTML(photoApres) + '" alt="État après intervention : ' + UI.escapeHTML(item.titre) + '" loading="lazy">' +
-              '<span class="before-after__tag before-after__tag--after">Après</span>' +
+              '<img class="before-after__img" src="' + UI.escapeHTML(photoApres) + '" alt="' + UI.escapeHTML(t('home.interventions.afterAlt', { title: item.titre })) + '" loading="lazy">' +
+              '<span class="before-after__tag before-after__tag--after">' + UI.escapeHTML(t('home.interventions.after')) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="intervention-card__body">' +
             '<div class="intervention-card__meta">' +
               '<span class="intervention-card__location">' +
                 '<i data-lucide="map-pin" aria-hidden="true"></i>' +
-                UI.escapeHTML(item.quartier) +
+                UI.escapeHTML(districtLabel) +
               '</span>' +
               '<span class="status-pill badge--resolved">' +
                 '<i data-lucide="check-circle-2" aria-hidden="true"></i>' +
-                'Traité' +
+                UI.escapeHTML(resolvedLabel) +
               '</span>' +
             '</div>' +
             '<h3 class="intervention-card__title">' + UI.escapeHTML(item.titre) + '</h3>' +
@@ -137,7 +149,7 @@
                 '<i data-lucide="calendar" aria-hidden="true"></i>' +
                 UI.escapeHTML(dateStr) + ' &bull; ' + UI.escapeHTML(catLabel) +
               '</span>' +
-              '<a class="text-link" href="pages/suivi.html?id=' + safeId + '">Détails <i data-lucide="arrow-right" aria-hidden="true"></i></a>' +
+              '<a class="text-link" href="pages/suivi.html?id=' + safeId + '">' + UI.escapeHTML(t('home.interventions.details')) + ' <i data-lucide="arrow-right" aria-hidden="true"></i></a>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -160,5 +172,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     refreshHome();
     document.addEventListener('ecoville:data-updated', refreshHome);
+    document.addEventListener('ecoville:lang-changed', refreshHome);
   });
 })();

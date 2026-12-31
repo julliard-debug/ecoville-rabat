@@ -7,8 +7,14 @@
 (function () {
   let activeId = '';
 
+  function t(key) {
+    return window.Ecoville.I18n ? window.Ecoville.I18n.t(key) : key;
+  }
+
   function getThemes() {
-    return window.Ecoville.ECO_GESTES || [];
+    return window.Ecoville.I18n
+      ? window.Ecoville.I18n.getEcoGestes()
+      : (window.Ecoville.ECO_GESTES || []);
   }
 
   function renderNav() {
@@ -59,7 +65,7 @@
     if (Array.isArray(theme.guideTri) && theme.guideTri.length > 0) {
       sortingHtml =
         '<div>' +
-          '<h3 class="detail-block__title">Repères rapides de tri</h3>' +
+          '<h3 class="detail-block__title">' + UI.escapeHTML(t('eco.sortingTitle')) + '</h3>' +
           '<div class="sorting-grid">' +
             theme.guideTri.map(function (bin) {
               return (
@@ -85,7 +91,7 @@
 
     const nextBtn = nextTheme
       ? '<button type="button" class="btn btn-primary btn-sm" data-goto="' + UI.escapeHTML(nextTheme.id) + '"><span>' + UI.escapeHTML(nextTheme.titre) + '</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>'
-      : '<a class="btn btn-primary btn-sm" href="signalement.html"><span>Faire un signalement</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>';
+      : '<a class="btn btn-primary btn-sm" href="signalement.html"><span>' + UI.escapeHTML(t('eco.reportBtn')) + '</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>';
 
     container.innerHTML =
       '<article class="guide-card" id="' + UI.escapeHTML(theme.id) + '">' +
@@ -101,14 +107,14 @@
           '</div>' +
           '<p class="guide-card__lead">' + UI.escapeHTML(theme.resume) + '</p>' +
           '<div>' +
-            '<h3 class="detail-block__title">Conseils pratiques</h3>' +
+            '<h3 class="detail-block__title">' + UI.escapeHTML(t('eco.tipsTitle')) + '</h3>' +
             '<ul class="guide-tips-list">' + tipsHtml + '</ul>' +
           '</div>' +
           sortingHtml +
           '<div class="callout-soft' + (isBlue ? ' callout-soft--blue' : '') + '">' +
             '<i data-lucide="lightbulb" aria-hidden="true"></i>' +
             '<div>' +
-              '<strong>Le saviez-vous ?</strong>' +
+              '<strong>' + UI.escapeHTML(t('eco.didYouKnow')) + '</strong>' +
               '<span>' + UI.escapeHTML(theme.leSaviezVous) + '</span>' +
             '</div>' +
           '</div>' +
@@ -144,6 +150,11 @@
     window.addEventListener('hashchange', function () {
       const nextHash = (window.location.hash || '').replace(/^#/, '');
       if (nextHash) selectTheme(nextHash, false);
+    });
+
+    document.addEventListener('ecoville:lang-changed', function () {
+      renderNav();
+      renderContent();
     });
   });
 })();

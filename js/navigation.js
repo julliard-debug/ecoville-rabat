@@ -46,13 +46,15 @@
     },
 
     /**
-     * Formate une date ISO en français lisible (ex. "14 sept. 2026").
+     * Formate une date ISO dans la locale active (fr-FR, en-US, ar-MA).
      */
     formatDate: function (isoString) {
-      if (!isoString) return 'Date non renseignée';
+      const I18n = window.Ecoville.I18n;
+      if (!isoString) return I18n ? I18n.t('common.noDate') : 'Date non renseignée';
       const date = new Date(isoString);
-      if (isNaN(date.getTime())) return 'Date invalide';
-      return date.toLocaleDateString('fr-FR', {
+      if (isNaN(date.getTime())) return I18n ? I18n.t('common.invalidDate') : 'Date invalide';
+      const locale = I18n ? I18n.getLocale() : 'fr-FR';
+      return date.toLocaleDateString(locale, {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
@@ -162,19 +164,29 @@
       const navMenu = document.getElementById('nav-menu');
 
       if (toggleBtn && navMenu) {
+        const getMenuLabel = function (isOpen) {
+          const I18n = window.Ecoville.I18n;
+          if (I18n) {
+            return I18n.t(isOpen ? 'common.closeMenu' : 'common.openMenu');
+          }
+          return isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation';
+        };
+
         const closeMenu = function () {
           navMenu.classList.remove('is-open');
           toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.setAttribute('aria-label', 'Ouvrir le menu de navigation');
+          toggleBtn.setAttribute('aria-label', getMenuLabel(false));
         };
 
         toggleBtn.addEventListener('click', function () {
           const isOpen = navMenu.classList.toggle('is-open');
           toggleBtn.setAttribute('aria-expanded', String(isOpen));
-          toggleBtn.setAttribute(
-            'aria-label',
-            isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
-          );
+          toggleBtn.setAttribute('aria-label', getMenuLabel(isOpen));
+        });
+
+        document.addEventListener('ecoville:lang-changed', function () {
+          const isOpen = navMenu.classList.contains('is-open');
+          toggleBtn.setAttribute('aria-label', getMenuLabel(isOpen));
         });
 
         // Fermer le menu via la touche Échap

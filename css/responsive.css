@@ -5,13 +5,18 @@
 
 @media (max-width: 1080px) {
   .nav-menu {
-    margin-left: var(--space-3);
-    gap: var(--space-3);
+    margin-left: var(--space-2);
+    gap: var(--space-2);
   }
 
   .nav-link {
-    padding: 0.45rem 0.6rem;
+    padding: 0.44rem 0.52rem;
     font-size: 0.8125rem;
+  }
+
+  .lang-switcher__btn {
+    padding: 0.32rem 0.44rem;
+    font-size: 0.7rem;
   }
 
   .hero-banner {
@@ -179,6 +184,47 @@
 
   .nav-cta {
     width: 100%;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-3);
+  }
+
+  .lang-switcher {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .lang-switcher__btn {
+    flex: 1 1 0;
+    padding: 0.5rem 0.6rem;
+    text-align: center;
+  }
+
+  body.has-hero-header .site-header:not(.is-scrolled) .nav-menu.is-open .lang-switcher {
+    background-color: var(--color-surface-soft);
+    border-color: var(--color-border);
+  }
+
+  body.has-hero-header .site-header:not(.is-scrolled) .nav-menu.is-open .lang-switcher__btn {
+    color: var(--color-text-muted);
+  }
+
+  body.has-hero-header .site-header:not(.is-scrolled) .nav-menu.is-open .lang-switcher__btn.is-active {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+  }
+
+  html[dir="rtl"] .nav-menu {
+    margin-right: 0;
+  }
+
+  html[dir="rtl"] .steps-banner__copy {
+    padding-right: 0;
+    border-right: 0;
   }
 
   .section {

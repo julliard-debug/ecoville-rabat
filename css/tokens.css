@@ -99,3 +99,9 @@
   /* Transitions courtes */
   --transition-fast: 160ms ease;
 }
+
+/* Typographie adaptée à la lecture de droite à gauche (Arabe) */
+html[dir="rtl"] {
+  --font-heading: 'Cairo', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Cairo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

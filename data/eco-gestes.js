@@ -142,3 +142,223 @@ window.Ecoville.ECO_GESTES = [
     leSaviezVous: 'Limiter les trajets individuels motorisés réduit simultanément la pollution de l’air, le bruit urbain et la congestion.'
   }
 ];
+
+/* Traductions anglaises et arabes des 7 fiches Éco-gestes */
+window.Ecoville.ECO_GESTES_I18N = {
+  en: {
+    'tri-selectif': {
+      titre: 'Waste sorting',
+      categorieLabel: 'Waste management',
+      resume: 'Separating waste at the source is the first step toward sustainable management in Rabat. Simple sorting at home prevents mixing materials and supports recovery.',
+      conseils: [
+        'Use two separate bins at home: one for organic and residual waste, and one for dry recyclables (paper, cardboard, plastic, metal).',
+        'Empty and drain bottles and cans briefly before disposal so you do not contaminate other recyclables.',
+        'Flatten cardboard boxes to save space and keep collection points tidy.',
+        'Never place batteries, light bulbs, or expired medicine in regular household bins.'
+      ],
+      leSaviezVous: 'A single greasy or wet package can make an entire batch of paper or cardboard unsuitable for recycling.',
+      guideTri: [
+        {
+          titre: 'Plastics, cardboard & metals',
+          couleur: '#E9A23B',
+          description: 'Emptied plastic bottles, flattened cardboard, drink cartons, cans, and clean food tins.'
+        },
+        {
+          titre: 'Glass',
+          couleur: '#1B5E8A',
+          description: 'Glass bottles and jars (without lids or broken dishware).'
+        },
+        {
+          titre: 'Organic waste',
+          couleur: '#145C43',
+          description: 'Fruit and vegetable peelings, coffee grounds, and compostable food scraps.'
+        },
+        {
+          titre: 'Special waste',
+          couleur: '#54645E',
+          description: 'Batteries, cooking oil, expired medicines, and small electronics to direct to dedicated channels.'
+        }
+      ]
+    },
+    'recyclage': {
+      titre: 'Recycling',
+      categorieLabel: 'Circular economy',
+      resume: 'Recycling transforms sorted waste into new raw materials. It saves natural resources, conserves energy, and reduces landfill volumes.',
+      conseils: [
+        'Choose products packaged in easily recyclable materials (glass, uncoated cardboard, aluminum).',
+        'Locate drop-off points or recovery channels near your neighborhood.',
+        'Donate or repair clothes, furniture, and appliances before throwing them away.',
+        'Reuse draft paper and notebooks in university and office settings.'
+      ],
+      leSaviezVous: 'Glass can be recycled endlessly without losing its strength or clarity.'
+    },
+    'reduction-dechets': {
+      titre: 'Waste reduction',
+      categorieLabel: 'Prevention',
+      resume: 'The best waste is the waste we never produce. A few mindful shopping habits sharply cut single-use plastics.',
+      conseils: [
+        'Always bring a cloth bag or reusable basket when shopping.',
+        'Carry a washable water bottle instead of buying several plastic bottles each day.',
+        'Avoid disposable cutlery, straws, and cups during outings and campus events.',
+        'Buy in bulk or larger formats to cut down on individual packaging.'
+      ],
+      leSaviezVous: 'Abandoned plastic bags and bottles are quickly blown by the wind into waterways and the Atlantic coast.'
+    },
+    'economie-eau': {
+      titre: 'Water conservation',
+      categorieLabel: 'Water resources',
+      resume: 'With water stress affecting Morocco, saving every drop is both a civic and legal priority. Simple daily habits meaningfully lower consumption.',
+      conseils: [
+        'Turn off the tap while brushing teeth, shaving, or washing dishes by hand.',
+        'Repair dripping taps and leaking toilets quickly, even small leaks.',
+        'Water plants and gardens early in the morning or in the evening to reduce evaporation.',
+        'Never pour oils, paints, or solvents down sinks or street drains.'
+      ],
+      leSaviezVous: 'A single steadily dripping tap can waste several hundred liters of water every month.'
+    },
+    'espaces-verts': {
+      titre: 'Protecting green spaces',
+      categorieLabel: 'Living environment',
+      resume: 'Rabat’s parks, gardens, and tree-lined streets improve air quality, cool the city, and shelter urban biodiversity.',
+      conseils: [
+        'Use only the public bins provided in parks and gardens.',
+        'Respect lawns, hedges, and young trees when walking or relaxing.',
+        'Never burn garden or plastic waste outdoors: smoke pollutes both air and soil.',
+        'Report damaged park furniture or broken sorting bins.'
+      ],
+      leSaviezVous: 'Urban trees help lower local temperatures noticeably during hot summer periods.'
+    },
+    'littoral': {
+      titre: 'Coastal protection',
+      categorieLabel: 'Beaches & Bouregreg',
+      resume: 'The Atlantic coast and Bouregreg riverbanks are a treasured heritage of Rabat. Everyone can limit marine litter through simple habits.',
+      conseils: [
+        'Take all your waste (packaging, bottles, cigarette butts) back with you after visiting the beach or riverbank.',
+        'Never throw cigarette butts in the sand: they take years to degrade and pollute the water.',
+        'Pack reusable containers for outdoor picnics.',
+        'Report large waste dumps or suspicious discharges along the coast via Ecoville Rabat.'
+      ],
+      leSaviezVous: 'A large share of marine debris starts as lightweight litter dropped on land and carried by wind and rain.'
+    },
+    'reduction-pollution': {
+      titre: 'Reducing pollution',
+      categorieLabel: 'Air & noise nuisance',
+      resume: 'Protecting air quality and urban quiet directly improves public health across Rabat’s residential neighborhoods.',
+      conseils: [
+        'Walk, cycle, or use the tramway and public transit for short trips.',
+        'Maintain vehicles regularly to reduce dark exhaust smoke and excessive emissions.',
+        'Avoid prolonged noise disturbances (works, idling engines, loud music), especially during rest hours.',
+        'Report illegal burning or persistent smoke affecting nearby residents.'
+      ],
+      leSaviezVous: 'Cutting down solo car trips reduces air pollution, urban noise, and traffic congestion at the same time.'
+    }
+  },
+  ar: {
+    'tri-selectif': {
+      titre: 'الفرز الانتقائي',
+      categorieLabel: 'تدبير النفايات',
+      resume: 'فصل النفايات من المصدر هو الخطوة الأولى نحو تدبير مستدام بالرباط. يساعد الفرز البسيط في المنزل على تفادي اختلاط المواد وتسهيل تثمينها.',
+      conseils: [
+        'ضع سلتين منفصلتين بالمنزل: واحدة للنفايات العضوية والمتبقية، وأخرى للتغليف الجاف (الورق، الكرتون، البلاستيك، المعدن).',
+        'أفرغ القنينات والعلب وصفّها سريعاً قبل رميها حتى لا تتسخ بقية المواد القابلة للتدوير.',
+        'اطوِ علب الكرتون لتقليص حجمها والحفاظ على نظافة نقط الجمع.',
+        'لا تضع البطاريات أو المصابيح أو الأدوية منتهية الصلاحية في الحاويات المنزلية العادية.'
+      ],
+      leSaviezVous: 'قد يتسبب تغليف واحد متسخ أو مبلل في إفساد كمية كاملة من الورق أو الكرتون وجعلها غير صالحة لإعادة التدوير.',
+      guideTri: [
+        {
+          titre: 'البلاستيك والكرتون والمعادن',
+          couleur: '#E9A23B',
+          description: 'قنينات بلاستيكية مفرغة، كرتون مطوي، علب المشروبات وعلب الحفظ المعدنية النظيفة.'
+        },
+        {
+          titre: 'الزجاج',
+          couleur: '#1B5E8A',
+          description: 'القنينات والأواني الزجاجية (دون أغطية أو أوانٍ مكسورة).'
+        },
+        {
+          titre: 'النفايات العضوية',
+          couleur: '#145C43',
+          description: 'قشور الفواكه والخضر وتفل القهوة وبقايا الطعام القابلة للتسميد.'
+        },
+        {
+          titre: 'النفايات الخاصة',
+          couleur: '#54645E',
+          description: 'البطاريات وزيوت القلي والأدوية المنتهية الصلاحية والأجهزة الإلكترونية الصغيرة لتوجيهها نحو المسالك الملائمة.'
+        }
+      ]
+    },
+    'recyclage': {
+      titre: 'إعادة التدوير',
+      categorieLabel: 'الاقتصاد الدائري',
+      resume: 'تعني إعادة التدوير تحويل النفايات المفروزة إلى مواد أولية جديدة، مما يوفر الموارد الطبيعية والطاقة ويقلل حجم المطامر.',
+      conseils: [
+        'اختر المنتجات المعلّبة في مواد سهلة التدوير (الزجاج، الكرتون غير المغلف بالبلاستيك، الألمنيوم).',
+        'تعرّف على نقط الجمع الطوعي أو مسالك التثمين القريبة من حيك.',
+        'تبرع بالملابس والأثاث والأجهزة أو أصلحها قبل التفكير في التخلص منها.',
+        'شجّع إعادة استعمال أوراق المسودة والدفاتر في الوسط الجامعي.'
+      ],
+      leSaviezVous: 'الزجاج مادة قابلة لإعادة التدوير إلى ما لا نهاية دون أن تفقد متانتها أو شفافيتها.'
+    },
+    'reduction-dechets': {
+      titre: 'تقليص النفايات',
+      categorieLabel: 'الوقاية',
+      resume: 'أفضل نفاية هي تلك التي لا ننتجها أصلاً. تساعد بعض عادات التسوق المسؤولة على تقليص البلاستيك ذي الاستعمال الوحيد بشكل كبير.',
+      conseils: [
+        'اصطحب دائماً كيساً من القماش أو سلة قابلة لإعادة الاستعمال أثناء التسوق.',
+        'استعمل قنينة ماء قابلة للغسل بدلاً من شراء عدة قنينات بلاستيكية يومياً.',
+        'قلّل من الأدوات والمصاصات والأكواب البلاستيكية خلال الخرجات والأنشطة الجامعية.',
+        'اشترِ المنتجات السائبة أو ذات الأحجام العائلية لتفادي التغليف الفردي المفرط.'
+      ],
+      leSaviezVous: 'تنتقل الأكياس والقنينات البلاستيكية المهملة في المدينة بسرعة بفعل الرياح نحو المجاري المائية والساحل الأطلسي.'
+    },
+    'economie-eau': {
+      titre: 'ترشيد استهلاك الماء',
+      categorieLabel: 'الموارد المائية',
+      resume: 'في ظل الإجهاد المائي بالمغرب، يصبح الحفاظ على كل قطرة ماء أولوية مواطنة وقانونية. تتيح سلوكيات بسيطة خفض الاستهلاك بشكل واضح.',
+      conseils: [
+        'أغلق الصنبور أثناء تنظيف الأسنان أو الحلاقة أو غسل الأواني يدوياً.',
+        'أصلح الصنابير وأجهزة الطرد التي تتسرب منها المياه فوراً حتى وإن كان التسرب خفيفاً.',
+        'اسقِ النباتات والحدائق في الصباح الباكر أو المساء لتقليل التبخر.',
+        'لا تصبّ الزيوت أو الصباغات أو المذيبات في المغاسل أو قنوات الصرف.'
+      ],
+      leSaviezVous: 'قد يتسبب صنبور واحد يقطر باستمرار في ضياع مئات اللترات من الماء كل شهر.'
+    },
+    'espaces-verts': {
+      titre: 'حماية المساحات الخضراء',
+      categorieLabel: 'إطار العيش',
+      resume: 'تساهم منتزهات وحدائق وأشجار الرباط في تحسين جودة الهواء وتلطيف حرارة المدينة والحفاظ على التنوع البيولوجي الحضري.',
+      conseils: [
+        'استعمل حصرياً السلال الموضوعة في الحدائق والفضاءات العمومية.',
+        'احترم المروج والأسوار النباتية والأغراس الفتية أثناء تجولك.',
+        'لا تحرق أبداً النفايات النباتية أو البلاستيكية في الهواء الطلق لأن دخانها يلوث الهواء والتربة.',
+        'بلّغ عن أي تخريب يطال التجهيزات الحضرية أو حاويات الفرز في المنتزهات.'
+      ],
+      leSaviezVous: 'تساعد الأشجار الحضرية على خفض درجة الحرارة محلياً خلال فترات الحر الصيفية.'
+    },
+    'littoral': {
+      titre: 'حماية الساحل',
+      categorieLabel: 'الشواطئ وأبي رقراق',
+      resume: 'يُعد الساحل الأطلسي وضفاف أبي رقراق تراثاً ثميناً لمدينة الرباط. يمكن للجميع الحد من النفايات البحرية عبر سلوكيات بسيطة.',
+      conseils: [
+        'خذ معك جميع نفاياتك (الأغلفة، القنينات، أعقاب السجائر) بعد كل زيارة للشاطئ أو ضفة النهر.',
+        'لا ترمِ أعقاب السجائر في الرمل لأنها تستغرق سنوات للتحلل وتلوث المياه.',
+        'اعتمد أواني قابلة لإعادة الاستعمال خلال النزهات في الهواء الطلق.',
+        'بلّغ عن أي تراكم كبير للنفايات أو تصريف مشبوه على الساحل عبر منصة إيكوفيل الرباط.'
+      ],
+      leSaviezVous: 'يصدر جزء كبير من النفايات البحرية عن نفايات خفيفة أُهملت على اليابسة ثم حملتها الرياح والأمطار.'
+    },
+    'reduction-pollution': {
+      titre: 'تقليص التلوث',
+      categorieLabel: 'الهواء والإزعاج الصوتي',
+      resume: 'الحفاظ على جودة الهواء والهدوء الصوتي يحسّن مباشرةً الصحة العامة في الأحياء السكنية بالرباط.',
+      conseils: [
+        'فضّل المشي أو الدراجة أو الترامواي ووسائل النقل العمومي للمسافات القصيرة.',
+        'داوم على صيانة المركبات للحد من الدخان الأسود والانبعاثات المفرطة.',
+        'تجنب مصادر الضجيج المطوّل (الأشغال، ترك المحركات تعمل دون حاجة، الموسيقى العالية) خصوصاً في ساعات الراحة.',
+        'بلّغ عن الحرق العشوائي أو الأدخنة المتواصلة التي تؤثر على الساكنة المجاورة.'
+      ],
+      leSaviezVous: 'يؤدي تقليص التنقلات الفردية بالسيارة في آنٍ واحد إلى خفض تلوث الهواء والضجيج الحضري والازدحام.'
+    }
+  }
+};

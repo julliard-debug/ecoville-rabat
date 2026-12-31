@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr" data-base-path="../">
+<html lang="fr" translate="no" class="notranslate" data-base-path="../">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Droit de l’environnement — Ecoville Rabat</title>
   <meta name="description" content="Principes fondamentaux, droits des citoyens, obligations, sanctions, autorités compétentes à Rabat et fiches juridiques des lois marocaines 28-00 et 11-03.">
@@ -10,50 +11,53 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body data-page="droit">
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <a class="skip-link" href="#contenu-principal" data-i18n="common.skipLink">Aller au contenu principal</a>
 
   <!-- Header commun -->
   <header class="site-header" id="site-header">
     <div class="navbar-shell">
       <div class="container navbar">
         <div class="nav-start">
-          <button id="nav-back-top" class="nav-top-btn" type="button" aria-label="Retour en haut de la page" title="Retour en haut">
+          <button id="nav-back-top" class="nav-top-btn" type="button" aria-label="Retour en haut de la page" data-i18n-aria="common.backTop" title="Retour en haut" data-i18n-title="common.backTopTitle">
             <i data-lucide="arrow-up" aria-hidden="true"></i>
           </button>
 
-          <a class="brand" href="../index.html" aria-label="Ecoville Rabat — Retour à l'accueil">
+          <a class="brand" href="../index.html" aria-label="Ecoville Rabat — Retour à l'accueil" data-i18n-aria="common.brandAria">
             <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
             <span class="brand__text">
               <span class="brand__name">Ecoville</span>
-              <span class="brand__sub">Rabat</span>
+              <span class="brand__sub" data-i18n="common.brandSub">Rabat</span>
             </span>
           </a>
         </div>
 
-        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation" data-i18n-aria="common.openMenu">
           <i data-lucide="menu" aria-hidden="true"></i>
         </button>
 
-        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale">
+        <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale" data-i18n-aria="common.mainNavAria">
           <ul class="nav-links">
-            <li><a class="nav-link" data-nav-page="accueil" href="../index.html">Accueil</a></li>
-            <li><a class="nav-link" data-nav-page="suivi" href="suivi.html">Suivi</a></li>
-            <li><a class="nav-link" data-nav-page="eco-gestes" href="eco-gestes.html">Éco-gestes</a></li>
-            <li><a class="nav-link is-active" data-nav-page="droit" href="droit-environnement.html">Droit</a></li>
-            <li><a class="nav-link" data-nav-page="statistiques" href="statistiques.html">Statistiques</a></li>
-            <li><a class="nav-link" data-nav-page="agent" href="agent/connexion.html">Espace agent</a></li>
+            <li><a class="nav-link" data-nav-page="accueil" href="../index.html" data-i18n="nav.accueil">Accueil</a></li>
+            <li><a class="nav-link" data-nav-page="suivi" href="suivi.html" data-i18n="nav.suivi">Suivi</a></li>
+            <li><a class="nav-link" data-nav-page="eco-gestes" href="eco-gestes.html" data-i18n="nav.ecoGestes">Éco-gestes</a></li>
+            <li><a class="nav-link is-active" data-nav-page="droit" href="droit-environnement.html" data-i18n="nav.droit">Droit</a></li>
+            <li><a class="nav-link" data-nav-page="statistiques" href="statistiques.html" data-i18n="nav.statistiques">Statistiques</a></li>
+            <li><a class="nav-link" data-nav-page="agent" href="agent/connexion.html" data-i18n="nav.agent">Espace agent</a></li>
           </ul>
-          <a class="btn btn-primary btn-sm nav-cta" href="signalement.html">
-            <i data-lucide="send" aria-hidden="true"></i>
-            <span>Faire un signalement</span>
-          </a>
+          <div class="nav-actions">
+            <div class="lang-switcher" data-lang-switcher></div>
+            <a class="btn btn-primary btn-sm nav-cta" href="signalement.html">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span data-i18n="nav.cta">Faire un signalement</span>
+            </a>
+          </div>
         </nav>
       </div>
     </div>
@@ -77,10 +81,10 @@
         <div class="page-hero__content">
           <span class="section-pill section-pill--blue">
             <i data-lucide="scale" aria-hidden="true"></i>
-            <span>Cadre juridique marocain</span>
+            <span data-i18n="droit.pill">Cadre juridique marocain</span>
           </span>
-          <h1 id="page-title" class="page-hero__title">Droit de l’environnement</h1>
-          <p class="page-hero__subtitle">
+          <h1 id="page-title" class="page-hero__title" data-i18n="droit.title">Droit de l’environnement</h1>
+          <p class="page-hero__subtitle" data-i18n="droit.subtitle">
             Comprendre les principes fondamentaux, vos droits et obligations, les lois marocaines
             de référence (28-00, 11-03) et les organismes compétents à Rabat.
           </p>
@@ -93,7 +97,7 @@
       <div class="container">
         <div class="sidebar-layout">
           <!-- Menu latéral généré par js/droit.js -->
-          <aside class="side-nav" id="droit-nav" aria-label="Rubriques juridiques"></aside>
+          <aside class="side-nav" id="droit-nav" aria-label="Rubriques juridiques" data-i18n-aria="droit.navAria"></aside>
 
           <!-- Contenu dynamique généré par js/droit.js -->
           <div class="content-panel">
@@ -102,16 +106,16 @@
             <!-- Mentions légales (ancre #mentions-legales) -->
             <section id="mentions-legales" class="legal-section-card" aria-labelledby="mentions-title">
               <div>
-                <span class="badge badge--blue" style="margin-bottom: 0.5rem;">Projet universitaire</span>
-                <h2 id="mentions-title" class="legal-section-card__title">Mentions légales</h2>
+                <span class="badge badge--blue" style="margin-bottom: 0.5rem;" data-i18n="droit.mentions.badge">Projet universitaire</span>
+                <h2 id="mentions-title" class="legal-section-card__title" data-i18n="droit.mentions.title">Mentions légales</h2>
               </div>
-              <p class="detail-block__text">
+              <p class="detail-block__text" data-i18n-html="droit.mentions.p1Html">
                 Ecoville Rabat est une plateforme numérique citoyenne conçue dans le cadre du
                 <strong>Master Droit de l’environnement et développement durable</strong>. Les
                 contenus juridiques ont une vocation pédagogique et ne remplacent pas la
                 consultation des textes officiels publiés au Bulletin Officiel du Royaume du Maroc.
               </p>
-              <p class="detail-block__text">
+              <p class="detail-block__text" data-i18n-html="droit.mentions.p2Html">
                 Les données saisies via les formulaires sont conservées localement dans le
                 navigateur de l’utilisateur (<code>LocalStorage</code>) et ne sont transmises à
                 aucun serveur tiers.
@@ -132,39 +136,39 @@
             <img class="brand__logo" src="../assets/icons/logo-ecoville.svg" alt="" width="36" height="36">
             <span class="brand__text">
               <span class="brand__name">Ecoville</span>
-              <span class="brand__sub">Rabat</span>
+              <span class="brand__sub" data-i18n="common.brandSub">Rabat</span>
             </span>
           </a>
-          <p class="footer-brand__desc">
+          <p class="footer-brand__desc" data-i18n="footer.desc">
             Plateforme numérique citoyenne de sensibilisation et de signalement des pollutions à
             Rabat, développée en Master Droit de l’environnement et développement durable.
           </p>
         </div>
 
         <div>
-          <h2 class="footer-heading">Navigation</h2>
+          <h2 class="footer-heading" data-i18n="footer.navTitle">Navigation</h2>
           <ul class="footer-links">
-            <li><a href="../index.html">Accueil</a></li>
-            <li><a href="signalement.html">Faire un signalement</a></li>
-            <li><a href="suivi.html">Suivi des signalements</a></li>
-            <li><a href="eco-gestes.html">Éco-gestes</a></li>
-            <li><a href="statistiques.html">Tableau de bord</a></li>
-            <li><a href="agent/connexion.html">Espace agent</a></li>
+            <li><a href="../index.html" data-i18n="footer.linkHome">Accueil</a></li>
+            <li><a href="signalement.html" data-i18n="footer.linkReport">Faire un signalement</a></li>
+            <li><a href="suivi.html" data-i18n="footer.linkTrack">Suivi des signalements</a></li>
+            <li><a href="eco-gestes.html" data-i18n="footer.linkEco">Éco-gestes</a></li>
+            <li><a href="statistiques.html" data-i18n="footer.linkStats">Tableau de bord</a></li>
+            <li><a href="agent/connexion.html" data-i18n="footer.linkAgent">Espace agent</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer-heading">Rubriques juridiques</h2>
+          <h2 class="footer-heading" data-i18n="footer.legalTitle">Rubriques juridiques</h2>
           <ul class="footer-links">
-            <li><a href="droit-environnement.html">Droit de l’environnement</a></li>
-            <li><a href="droit-environnement.html#loi-28-00">Loi n° 28-00 (Déchets)</a></li>
-            <li><a href="droit-environnement.html#loi-11-03">Loi n° 11-03 (Protection)</a></li>
-            <li><a href="droit-environnement.html#mentions-legales">Mentions légales</a></li>
+            <li><a href="droit-environnement.html" data-i18n="footer.linkLaw">Droit de l’environnement</a></li>
+            <li><a href="droit-environnement.html#loi-28-00" data-i18n="footer.linkLaw28">Loi n° 28-00 (Déchets)</a></li>
+            <li><a href="droit-environnement.html#loi-11-03" data-i18n="footer.linkLaw11">Loi n° 11-03 (Protection)</a></li>
+            <li><a href="droit-environnement.html#mentions-legales" data-i18n="footer.linkMentions">Mentions légales</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer-heading">Contact</h2>
+          <h2 class="footer-heading" data-i18n="footer.contactTitle">Contact</h2>
           <ul class="footer-contact">
             <li class="footer-contact__item">
               <i data-lucide="mail" aria-hidden="true"></i>
@@ -172,21 +176,23 @@
             </li>
             <li class="footer-contact__item">
               <i data-lucide="map-pin" aria-hidden="true"></i>
-              <span>Rabat, Royaume du Maroc</span>
+              <span data-i18n="footer.location">Rabat, Royaume du Maroc</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
-        <span>Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
+        <span data-i18n="footer.copyright">&copy; 2026 Ecoville Rabat — Master Droit de l’environnement et développement durable.</span>
+        <span data-i18n="footer.bottomMeta">Mentions légales &bull; Projet universitaire — Rabat, Maroc</span>
       </div>
     </div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="../data/textes-juridiques.js" defer></script>
+  <script src="../data/i18n.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/navigation.js" defer></script>
   <script src="../js/droit.js" defer></script>
 </body>
